@@ -899,14 +899,44 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: 'Free business development course with certificates: prospecting, discovery, proposals, negotiation, contracts,
-    partnerships, market expansion and forecasting.'
-  logo_img: asset:icon-512.png
-  title: 'Innovation Lead: free business development training'
+  description: "Free course for strategy and innovation leads, pre-sales and forward-deployed engineers: RFPs, business cases, AI hype vs impact, data, executives."
+  logo_img: "asset:icon-512.png"
+  title: "Innovation Lead: free strategy and pre-sales training"
 name: Innovation Lead
 native_deps:
   head_html: |
     <script src="_/theme/legal-kit.js?v=b5ba641355"></script>
+    <!-- seo:start (APP_MAKER/seo: edit seo/apps/innovationlead.json and run seo.py, not here) -->
+    <link rel="canonical" href="https://innovationlead.yourupskill.com/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="keywords" content="strategy and innovation lead training, forward deployed engineer training, pre-sales consultant course free, RFP response training, business case ROI NPV payback course, AI use case triage, solution architect business skills, executive presence for consultants, discovery workshop facilitation, formation avant-vente gratuite">
+    <meta name="author" content="Arkvital">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Innovation Lead">
+    <meta property="og:title" content="Innovation Lead: free strategy and pre-sales training">
+    <meta property="og:description" content="Free course for strategy and innovation leads, pre-sales and forward-deployed engineers: RFPs, business cases, AI hype vs impact, data, executives.">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:url" content="https://innovationlead.yourupskill.com/">
+    <meta property="og:image" content="https://innovationlead.yourupskill.com/_/theme/og-image.png">
+    <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Innovation Lead: Turn an IT shopping list into a roadmap a CFO signs. Free training, in English and in French.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Innovation Lead: free strategy and pre-sales training">
+    <meta name="twitter:description" content="Free course for strategy and innovation leads, pre-sales and forward-deployed engineers: RFPs, business cases, AI hype vs impact, data, executives.">
+    <meta name="twitter:image" content="https://innovationlead.yourupskill.com/_/theme/og-image.png">
+    <link rel="alternate" type="text/plain" title="Innovation Lead for AI assistants" href="https://innovationlead.yourupskill.com/llms.txt">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://innovationlead.yourupskill.com/#app", "name": "Innovation Lead", "url": "https://innovationlead.yourupskill.com/", "description": "Free course for strategy and innovation leads, pre-sales and forward-deployed engineers: RFPs, business cases, AI hype vs impact, data, executives.", "image": "https://innovationlead.yourupskill.com/_/theme/og-image.png", "serviceType": "Turn an IT shopping list into a roadmap a CFO signs. Free training, in English and in French.", "provider": {"@id": "https://arkvital.com/#org"}, "areaServed": "Worldwide", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://innovationlead.yourupskill.com/", "name": "Web browser", "availableLanguage": "en"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "audience": {"@type": "Audience", "audienceType": "People moving into strategy and innovation lead, enterprise pre-sales, solution architect, engagement lead or forward-deployed engineer roles at firms that sell AI, data and software work to enterprises and the public sector, in English or in Québec French"}}, {"@type": "WebSite", "@id": "https://innovationlead.yourupskill.com/#site", "url": "https://innovationlead.yourupskill.com/", "name": "Innovation Lead", "publisher": {"@id": "https://arkvital.com/#org"}}, {"@type": "Organization", "@id": "https://arkvital.com/#org", "name": "Arkvital", "url": "https://arkvital.com", "email": "arkvital@outlook.com", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}}]}</script>
+    <noscript><div class="seo-noscript">
+    <h1>Innovation Lead: free strategy and pre-sales training</h1>
+    <p>Free course for strategy and innovation leads, pre-sales and forward-deployed engineers: RFPs, business cases, AI hype vs impact, data, executives.</p>
+    <p>Innovation Lead is a free training and certification site for the strategy and innovation lead role at AI, data and software services firms, the job that overlaps with enterprise pre-sales, solution architecture and forward-deployed engineering. Eight programs cover the role and the firm, enterprise deals and RFPs, business value and financial modeling, applied and agentic AI (hype vs impact), data and BI foundations, software and cloud modernization, executive translation and politics, and workshops and forward-deployed delivery.</p>
+    <p>Every module is fast by default and deep by choice: Essentials in about ten minutes, then a deeper layer with frameworks, maths, labs, case files and a written challenge, then expert notes and primary sources. A five-question gap quiz shows where to start, and each program&#x27;s five-question check opens its final exam at five out of five. Labs cover payback and NPV, RFP decomposition, AI use-case triage, data readiness, the 7 Rs and stakeholder maps. The Clinic marks business cases, RFP outlines, one-pagers and workshop agendas with sourced, rule-based notes, and Client Day runs one engagement in seven timed rounds. There are two separate classes, English and Québec French, each with its own case files, scenarios and certificates.</p>
+    <p>Who it's for: People moving into strategy and innovation lead, enterprise pre-sales, solution architect, engagement lead or forward-deployed engineer roles at firms that sell AI, data and software work to enterprises and the public sector, in English or in Québec French</p>
+    <h2>What it does</h2><ul><li>Eight programs, 32 three-layer modules per class, 10-minute Essentials</li><li>Five-question gap quiz and five-question program checks</li><li>Labs: payback and NPV, RFP decomposer, AI use-case triage, data readiness, 7R picker, stakeholder map</li><li>The Clinic: margin notes on business cases, RFP outlines, one-pagers and workshop agendas</li><li>Client Day: one engagement in seven timed rounds, or the interview</li><li>English and Québec French classes, certificates with public verification codes</li></ul>
+    <h2>Questions</h2><h3>Is Innovation Lead free?</h3><p>Yes. Every program, lab, drill, exam and certificate is free for now.</p><h3>Is it the same as forward-deployed engineer training?</h3><p>It overlaps: the course covers the business, deal and executive side that forward-deployed engineers and pre-sales leads need, plus the tech breadth to tell AI hype from impact.</p><h3>Is there a French version?</h3><p>Yes, a separate Québec French class with its own case files (SAAQclic, Desjardins, public procurement on the SEAO, Loi 25) and its own certificates.</p><h3>Is the certificate accredited?</h3><p>No. Innovation Lead issues certificates on its own authority. They list exactly what was completed and anyone can verify them.</p><h3>Can I try it before signing up?</h3><p>Yes. The gap quiz, program checks, modules, labs, case files, the Library and the Clinic are open to everyone.</p>
+    <p><a href="https://innovationlead.yourupskill.com/about">About Innovation Lead</a> &middot; <a href="https://innovationlead.yourupskill.com/llms.txt">Innovation Lead for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. Innovation Lead needs JavaScript in your browser.</p>
+    </div></noscript>
+    <!-- seo:end -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f2f1ee">
     <meta name="apple-mobile-web-app-capable" content="yes">

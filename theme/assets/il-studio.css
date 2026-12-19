@@ -1,0 +1,31 @@
+/* il-studio.css: the Clinic (#studio). Field editors (Items/StudioField), the kind switcher, fix/improve notes.
+   Builds on the .sd-* rules in app.css and only uses its custom properties. */
+
+/* field editors: one RepeatingPanel of StudioField items */
+.anvil-role-sd-fields > div { display: grid; gap: 18px; }
+.sd-field { display: block; }
+.sd-field .ui-field > .sd-field-head { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-weight: 600; font-size: .95rem; margin-bottom: 4px; }
+.sd-field .sd-field-head .ui-badge { font-size: .75rem; }
+.sd-field .sd-hint { display: block; font-style: normal; font-size: .875rem; line-height: 1.45; color: var(--c-muted); margin: 0 0 8px; max-width: 70ch; text-wrap: pretty; }
+.sd-field textarea { transition: border-color var(--dur-fast) var(--ease-out); }
+.sd-field.is-fix textarea { border-color: color-mix(in srgb, var(--c-bad) 55%, var(--c-line)); }
+.sd-field.is-improve textarea { border-color: color-mix(in srgb, var(--c-warn) 45%, var(--c-line)); }
+.anvil-role-sd-ta-lg textarea, textarea.anvil-role-sd-ta-lg { min-height: 150px; font-size: 1rem; line-height: 1.55; }
+
+/* kind switcher in My own mode */
+.sd-kinds { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; margin-bottom: 16px; width: fit-content; max-width: 100%;
+  background: var(--c-surface-2); border: 1px solid var(--c-line); border-radius: var(--radius-sm); }
+.sd-kinds a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 13px; border-radius: 4px; text-decoration: none;
+  font: 500 .875rem/1.2 var(--font-body); color: var(--c-muted) !important;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.sd-kinds a:hover { color: var(--c-ink) !important; }
+.sd-kinds a.on { background: var(--c-surface); color: var(--c-ink) !important; box-shadow: var(--shadow); }
+
+/* notes: fix / improve / good (app.css styles .sd-note and its old .major) */
+.sd-note.fix { border-color: color-mix(in srgb, var(--c-bad) 45%, var(--c-line)); }
+.sd-note .why { font-size: .85rem; color: var(--c-muted); font-style: italic; }
+
+@media (max-width: 600px) {
+  .sd-kinds { width: 100%; }
+  .sd-kinds a { flex: 1 1 45%; justify-content: center; text-align: center; }
+}

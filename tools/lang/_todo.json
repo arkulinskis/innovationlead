@@ -1,0 +1,370 @@
+[
+ {
+  "en": "Innovation Lead",
+  "file": "client_code/Layouts/Shell/form_template.html"
+ },
+ {
+  "en": "arkvital.com",
+  "file": "client_code/Layouts/Shell/form_template.html"
+ },
+ {
+  "en": "addanapp.com",
+  "file": "client_code/Layouts/Shell/form_template.html"
+ },
+ {
+  "en": "Classe en français",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "Écrite pour les clients du Québec : le SEAO et les règles des organismes publics, la Loi 25, la Charte de la langue française, des études de cas d’ici comme SAAQclic, et le vocabulaire des comités directeurs. Une classe à part, pas une traduction.",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "Suivre la classe en français",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "scaleX(%s)",
+  "file": "client_code/Components/Bar/__init__.py"
+ },
+ {
+  "en": "q quote",
+  "file": "client_code/Components/Drill/__init__.py"
+ },
+ {
+  "en": "tagName",
+  "file": "client_code/Components/Drill/__init__.py"
+ },
+ {
+  "en": "· +%d again",
+  "file": "client_code/Components/Drill/__init__.py"
+ },
+ {
+  "en": "Round %d · %s",
+  "file": "client_code/Items/LoopDebrief/__init__.py"
+ },
+ {
+  "en": "Start: %d minutes",
+  "file": "client_code/Items/LoopFormat/__init__.py"
+ },
+ {
+  "en": "Start the %s (%d minutes)",
+  "file": "client_code/Items/LoopFormat/__init__.py"
+ },
+ {
+  "en": "cr-step have",
+  "file": "client_code/Items/PathStep/__init__.py"
+ },
+ {
+  "en": "· %d%%",
+  "file": "client_code/Items/PlanStep/__init__.py"
+ },
+ {
+  "en": "Jour %d%s",
+  "file": "client_code/Items/PlanWeek/__init__.py"
+ },
+ {
+  "en": "Semaine %d%s",
+  "file": "client_code/Items/PlanWeek/__init__.py"
+ },
+ {
+  "en": "Day %d%s",
+  "file": "client_code/Items/PlanWeek/__init__.py"
+ },
+ {
+  "en": "Week %d%s",
+  "file": "client_code/Items/PlanWeek/__init__.py"
+ },
+ {
+  "en": "· aujourd'hui",
+  "file": "client_code/Items/PlanWeek/__init__.py"
+ },
+ {
+  "en": "· cette semaine",
+  "file": "client_code/Items/PlanWeek/__init__.py"
+ },
+ {
+  "en": "sd-mini g-",
+  "file": "client_code/Items/StudioDocRow/__init__.py"
+ },
+ {
+  "en": "Sans titre",
+  "file": "client_code/Items/StudioDocRow/__init__.py"
+ },
+ {
+  "en": "Supprimer",
+  "file": "client_code/Items/StudioDocRow/__init__.py"
+ },
+ {
+  "en": "sd-field is-fix",
+  "file": "client_code/Items/StudioField/__init__.py"
+ },
+ {
+  "en": "sd-field is-improve",
+  "file": "client_code/Items/StudioField/__init__.py"
+ },
+ {
+  "en": "sd-field is-good",
+  "file": "client_code/Items/StudioField/__init__.py"
+ },
+ {
+  "en": "wd on",
+  "file": "client_code/Items/WeekDay/__init__.py"
+ },
+ {
+  "en": "© %d Innovation Lead. A free, independent training program: its certificates are issued on its own authority and are not accredited qualifications. Case files are drawn from public reporting; product and company names belong to their owners.",
+  "file": "client_code/Layouts/Shell/__init__.py"
+ },
+ {
+  "en": "After you submit, you'll see the examiners' model answer and %d criteria. Tick each one your answer genuinely covered. Be strict: the drill is for you.",
+  "file": "client_code/Pages/Challenge/__init__.py"
+ },
+ {
+  "en": "You need %d%%. Study the model answer and try again.",
+  "file": "client_code/Pages/Challenge/__init__.py"
+ },
+ {
+  "en": "Module %d: %s",
+  "file": "client_code/Pages/Challenge/__init__.py"
+ },
+ {
+  "en": "Your best: %d%%",
+  "file": "client_code/Pages/Challenge/__init__.py"
+ },
+ {
+  "en": "ArrowRight",
+  "file": "client_code/Pages/Check/__init__.py"
+ },
+ {
+  "en": "Part I: recall drills from the whole program. %d%% “Got it” to pass.",
+  "file": "client_code/Pages/Exam/__init__.py"
+ },
+ {
+  "en": "Part II: the capstone case “%s”. %d%% of the rubric to pass.",
+  "file": "client_code/Pages/Exam/__init__.py"
+ },
+ {
+  "en": "If you don't pass, you can sit it again after %d minutes.",
+  "file": "client_code/Pages/Exam/__init__.py"
+ },
+ {
+  "en": "Recall (%d%% to pass)",
+  "file": "client_code/Pages/Exam/__init__.py"
+ },
+ {
+  "en": "Capstone (%d%% to pass)",
+  "file": "client_code/Pages/Exam/__init__.py"
+ },
+ {
+  "en": "Review the drills you missed (they're due again today) and the capstone criteria. You can sit the examination again in %d minutes.",
+  "file": "client_code/Pages/Exam/__init__.py"
+ },
+ {
+  "en": "The examination opens when all %d modules are complete. Still to finish:",
+  "file": "client_code/Pages/Exam/__init__.py"
+ },
+ {
+  "en": "Bonjour",
+  "file": "client_code/Pages/Home/__init__.py"
+ },
+ {
+  "en": "Bonsoir",
+  "file": "client_code/Pages/Home/__init__.py"
+ },
+ {
+  "en": "Drills %d/%d",
+  "file": "client_code/Pages/Home/__init__.py"
+ },
+ {
+  "en": "· %d %s de retard",
+  "file": "client_code/Pages/Home/__init__.py"
+ },
+ {
+  "en": "Jour",
+  "file": "client_code/Pages/Home/__init__.py"
+ },
+ {
+  "en": "Semaine",
+  "file": "client_code/Pages/Home/__init__.py"
+ },
+ {
+  "en": "jour(s)",
+  "file": "client_code/Pages/Home/__init__.py"
+ },
+ {
+  "en": "semaine(s)",
+  "file": "client_code/Pages/Home/__init__.py"
+ },
+ {
+  "en": "Goal reached · +%d XP",
+  "file": "client_code/Pages/Labs/__init__.py"
+ },
+ {
+  "en": "About %d min",
+  "file": "client_code/Pages/Labs/__init__.py"
+ },
+ {
+  "en": "Priya Raman",
+  "file": "client_code/Pages/Landing/__init__.py"
+ },
+ {
+  "en": "loop_%s_%d_%s",
+  "file": "client_code/Pages/Loop/__init__.py"
+ },
+ {
+  "en": "Round %d: %s",
+  "file": "client_code/Pages/Loop/__init__.py"
+ },
+ {
+  "en": "st%d",
+  "file": "client_code/Pages/Loop/__init__.py"
+ },
+ {
+  "en": "+%d XP. Each answer is saved under its challenge.",
+  "file": "client_code/Pages/Loop/__init__.py"
+ },
+ {
+  "en": "Average %d%%",
+  "file": "client_code/Pages/Loop/__init__.py"
+ },
+ {
+  "en": "Trier les cas d'usage d'IA",
+  "file": "client_code/Pages/Module/__init__.py"
+ },
+ {
+  "en": "Choisir parmi les 7 R",
+  "file": "client_code/Pages/Module/__init__.py"
+ },
+ {
+  "en": "Carte des parties prenantes",
+  "file": "client_code/Pages/Module/__init__.py"
+ },
+ {
+  "en": "Module %d of %d",
+  "file": "client_code/Pages/Module/__init__.py"
+ },
+ {
+  "en": "Drill: %d of %d learned",
+  "file": "client_code/Pages/Module/__init__.py"
+ },
+ {
+  "en": "Enrol to drill the %d recall items with spaced repetition, take the challenge “%s”, and work toward the %s certificate.",
+  "file": "client_code/Pages/Module/__init__.py"
+ },
+ {
+  "en": "Best score %d%%",
+  "file": "client_code/Pages/Module/__init__.py"
+ },
+ {
+  "en": "Module %d",
+  "file": "client_code/Pages/Module/__init__.py"
+ },
+ {
+  "en": "Ouvrir le labo",
+  "file": "client_code/Pages/Module/__init__.py"
+ },
+ {
+  "en": "Vous avez %s de retard. Ce n'est pas grave : repartez d'aujourd'hui, ou ajoutez une heure.",
+  "file": "client_code/Pages/Plan/__init__.py"
+ },
+ {
+  "en": "Model",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "sd-stamp g-",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "own_",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "practice_",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "No problems found.",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "studio_",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "Saved: %s (%d/100).",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "text/markdown",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "Red pen: %s · %d/100",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "Correction : %s · %d/100",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "Study the module:",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "Étudier le module :",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "+%d XP for your first B.",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "+%d XP pour votre premier B.",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "Your own",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "Votre",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "open it",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "l'ouvrir",
+  "file": "client_code/Pages/Studio/__init__.py"
+ },
+ {
+  "en": "+%d",
+  "file": "client_code/Pages/Study/__init__.py"
+ },
+ {
+  "en": "input, textarea, select",
+  "file": "client_code/session_guard.py"
+ },
+ {
+  "en": "SessionExpiredError",
+  "file": "client_code/session_guard.py"
+ },
+ {
+  "en": "AppOfflineError",
+  "file": "client_code/session_guard.py"
+ },
+ {
+  "en": "AnvilWrappedError",
+  "file": "client_code/session_guard.py"
+ },
+ {
+  "en": "Exception",
+  "file": "client_code/session_guard.py"
+ },
+ {
+  "en": "[data-key]",
+  "file": "client_code/state.py"
+ }
+]

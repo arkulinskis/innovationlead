@@ -1,0 +1,110 @@
+<anvil-form layout="Innovation_Lead.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ck">
+      <anvil-component type="Innovation_Lead.Components.Hero" name="hero"></anvil-component>
+      <div class="ui-wrap">
+
+        <div class="ck-intro" anvil:name="intro_part">
+          <div class="ui-card ck-how">
+            <h2 class="px-ph">How it works</h2>
+            <ol class="ck-steps">
+              <li><b>Read the situation.</b> Each one is a real call in this job: a CFO, an RFP, a workshop, an architecture choice.</li>
+              <li><b>Pick the best answer.</b> Four plausible options. Press <kbd>1</kbd> to <kbd>4</kbd> to choose.</li>
+              <li><b>See why, straight away.</b> Every answer shows the reasoning and the module that teaches it.</li>
+            </ol>
+            <p class="small muted" anvil:dom-node="intro_note"></p>
+            <anvil-component type="Button" name="start_button" prop:text="Start" prop:role='["btn", "btn-primary", "btn-lg", "ic-arrow"]'></anvil-component>
+          </div>
+          <aside class="ck-side">
+            <div class="ui-card ck-last" anvil:name="last_card">
+              <h2 class="px-ph">Your last result</h2>
+              <p class="muted small">Saved in this browser.</p>
+              <a class="ui-btn" anvil:dom-node="last_link"><i class="ic ic-target"></i><span anvil:dom-node="last_text">Open it</span></a>
+            </div>
+            <div class="ui-card ck-programs" anvil:name="programs_card">
+              <h2 class="px-ph" anvil:dom-node="programs_head">Or check one program</h2>
+              <p class="muted small">Five questions each. 5 out of 5 opens the final exam straight away.</p>
+              <anvil-component type="RepeatingPanel" name="programs_panel" prop:item_template="Innovation_Lead.Items.CheckProgram" prop:role='["ck-progs"]'></anvil-component>
+            </div>
+          </aside>
+        </div>
+
+        <div class="ck-run" anvil:name="run_part">
+          <div class="px-drill">
+            <div class="top">
+              <anvil-component type="Innovation_Lead.Components.Bar" name="bar" prop:label="Questions answered"></anvil-component>
+              <span class="count" anvil:dom-node="count"></span>
+            </div>
+            <article class="px-card advice ck-card">
+              <div class="kind">
+                <span class="ui-badge accent" anvil:dom-node="b_area"></span>
+                <span class="ui-badge" anvil:dom-node="b_track"></span>
+              </div>
+              <p class="q" anvil:dom-node="q"></p>
+              <div class="ck-opts" role="group" aria-label="Answers">
+                <anvil-component type="Button" name="opt0" prop:role='["ck-opt"]'></anvil-component>
+                <anvil-component type="Button" name="opt1" prop:role='["ck-opt"]'></anvil-component>
+                <anvil-component type="Button" name="opt2" prop:role='["ck-opt"]'></anvil-component>
+                <anvil-component type="Button" name="opt3" prop:role='["ck-opt"]'></anvil-component>
+              </div>
+              <div class="back" anvil:name="back">
+                <span class="verdict" anvil:name="verdict"><i class="ic" anvil:dom-node="verdict_ic"></i><span anvil:dom-node="verdict_t"></span></span>
+                <p class="a" anvil:dom-node="why"></p>
+                <p class="note" anvil:dom-node="from"></p>
+              </div>
+              <div class="actions">
+                <anvil-component type="Button" name="next_button" prop:text="Next question" prop:role='["btn", "btn-primary", "btn-lg", "btn-block", "ic-arrow"]'></anvil-component>
+              </div>
+              <div class="keys" anvil:dom-node="keys"></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="ck-result" anvil:name="result_part">
+          <div class="ck-res-grid">
+            <section class="ui-card ck-score">
+              <div class="ck-big"><b anvil:dom-node="score"></b><span anvil:dom-node="of"></span></div>
+              <h2 class="ck-band" anvil:dom-node="band"></h2>
+              <p class="muted" anvil:dom-node="band_text"></p>
+              <p class="small muted"><span anvil:dom-node="when"></span> <span class="ui-badge" anvil:dom-node="sample" hidden>Sample record</span></p>
+              <div class="ui-row ck-actions">
+                <a class="ui-btn primary" anvil:dom-node="main_link"><i class="ic ic-arrow"></i><span anvil:dom-node="main_text"></span></a>
+                <anvil-component type="Button" name="share_button" prop:text="Share" prop:role='["btn", "ic-link"]'></anvil-component>
+                <a class="ui-btn ghost" anvil:dom-node="again_link"><i class="ic ic-refresh"></i>Take it again</a>
+              </div>
+              <div class="ui-note ck-claim" anvil:name="claim_box">
+                <span>Keep this result with your progress and see it on your dashboard.</span>
+                <anvil-component type="Button" name="claim_button" prop:text="Save to my account" prop:role='["btn", "btn-sm", "ic-check"]'></anvil-component>
+              </div>
+              <div class="ui-note ck-claim" anvil:name="guest_box">
+                <span>Create a free account to keep this result, open the exams and get a study plan for your gaps.</span>
+                <a class="ui-btn sm primary" href="#auth/signup" anvil:dom-node="signup_link">Start free</a>
+              </div>
+            </section>
+            <section class="ui-card ck-areas-card" anvil:name="areas_card">
+              <h2 class="px-ph">By area of the job</h2>
+              <anvil-component type="RepeatingPanel" name="areas_panel" prop:item_template="Innovation_Lead.Items.CheckArea" prop:role='["ck-areas"]'></anvil-component>
+            </section>
+            <section class="ui-card ck-areas-card" anvil:name="review_card">
+              <h2 class="px-ph" anvil:dom-node="review_head">Modules to review</h2>
+              <p class="muted small" anvil:dom-node="review_lead"></p>
+              <anvil-component type="RepeatingPanel" name="review_panel" prop:item_template="Innovation_Lead.Items.ModuleLink" prop:role='["ck-gaps"]'></anvil-component>
+            </section>
+          </div>
+          <div class="ui-row ck-next">
+            <a class="ui-btn" href="#loop"><i class="ic ic-clock"></i>Run a Client Day</a>
+            <a class="ui-btn" href="#studio"><i class="ic ic-pen"></i>Red-pen a business case</a>
+            <a class="ui-btn" href="#plan"><i class="ic ic-calendar"></i>Build my study plan</a>
+          </div>
+        </div>
+
+        <div class="ui-narrow" anvil:name="missing_part">
+          <div class="ui-empty"><i class="ic ic-alert"></i><h2>Nothing here</h2>
+            <p>That result or program doesn&rsquo;t exist. Take the gap quiz instead: it takes about three minutes.</p>
+            <a class="ui-btn primary" href="#check">Where are my gaps?</a></div>
+        </div>
+
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

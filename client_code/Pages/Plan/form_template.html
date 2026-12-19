@@ -1,0 +1,51 @@
+<anvil-form layout="Innovation_Lead.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="pl">
+      <anvil-component type="Innovation_Lead.Components.Hero" name="hero"></anvil-component>
+      <div class="ui-wrap pl-body">
+        <div class="pl-grid">
+          <aside class="ui-card ui-stack pl-form">
+            <h2 class="px-ph">Your situation</h2>
+            <label class="ui-field"><span>Your background</span>
+              <anvil-component type="DropDown" name="bg_box"></anvil-component>
+            </label>
+            <label class="ui-field"><span>Your pace</span>
+              <anvil-component type="DropDown" name="goal_box"></anvil-component>
+            </label>
+            <label class="ui-field"><span>Hours a week you can give it</span>
+              <anvil-component type="DropDown" name="hours_box"></anvil-component>
+            </label>
+            <anvil-component type="Button" name="save_button" prop:text="Build my plan" prop:role='["btn", "btn-primary", "btn-block", "ic-calendar"]'></anvil-component>
+            <anvil-component type="Button" name="restart_button" prop:text="Restart the dates from this week" prop:role='["btn", "btn-sm", "btn-block", "ic-refresh"]'></anvil-component>
+            <p class="small muted">Essentials take about 10 minutes a module. Going deeper adds the briefing, about 50 minutes of drills and the challenge, then the final exam. Change your answers any time; progress you&rsquo;ve made stays. The English and French classes each have their own plan.</p>
+          </aside>
+          <div class="pl-main">
+            <div class="ui-empty" anvil:name="empty_box">
+              <i class="ic ic-calendar"></i>
+              <h2>No plan yet</h2>
+              <p>Pick your background, a pace and your hours. One week covers every module&rsquo;s Essentials. Thirty days adds the deep layer and the exams for the programs that matter most for you (your weak areas, if you took the gap quiz). Full depth takes everything, week by week.</p>
+            </div>
+            <div anvil:name="plan_box">
+              <div class="pl-sum">
+                <div><span class="k">Pace</span><anvil-component type="Label" name="goal_label" prop:role='["pl-v"]'></anvil-component></div>
+                <div><span class="k">Finish by</span><anvil-component type="Label" name="ends_label" prop:role='["pl-v"]'></anvil-component></div>
+                <div><span class="k">Progress</span><anvil-component type="Label" name="done_label" prop:role='["pl-v"]'></anvil-component></div>
+              </div>
+              <anvil-component type="Label" name="behind_label" prop:role='["msg-note"]'></anvil-component>
+              <div class="ui-note pl-interview" anvil:name="interview_box">
+                <span><b>Starting a new role soon?</b> Rehearse it: a timed <a href="#loop">Client Day</a> or the Interview, the <a href="#check">gap quiz</a>, and <a href="#studio">the Clinic</a> for business cases, RFP responses, one-pagers and workshop agendas.</span>
+              </div>
+              <section class="px-panel pl-warm" anvil:name="warm_box">
+                <header><h2>Before you start</h2><a class="small" href="#library">The Library</a></header>
+                <div class="body">
+                  <anvil-component type="RepeatingPanel" name="warm_panel" prop:item_template="Innovation_Lead.Items.ResourceRow" prop:role='["lib-list"]'></anvil-component>
+                </div>
+              </section>
+              <anvil-component type="RepeatingPanel" name="weeks_panel" prop:item_template="Innovation_Lead.Items.PlanWeek" prop:role='["pl-weeks"]'></anvil-component>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

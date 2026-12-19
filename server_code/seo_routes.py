@@ -69,7 +69,7 @@ SEO = {
  ],
  "free": True,
  "site": "https://innovation.yourupskill.com",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "icon": "icon-512.png",
  "colors": {
   "bg": "#f2f1ee",

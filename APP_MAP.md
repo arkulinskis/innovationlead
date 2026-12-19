@@ -6,7 +6,7 @@
 around them with an offset instead of whole files.
 
 **What it is:** Free course for strategy and innovation leads, pre-sales and forward-deployed engineers: RFPs, business cases, AI hype vs impact, data, executives.
-**Live:** https://innovationlead.yourupskill.com · **Repo:** github.com/arkulinskis/innovationlead · **Layout:** native Anvil Forms · **Deploy:** master
+**Live:** https://innovation.yourupskill.com · **Repo:** github.com/arkulinskis/innovationlead · **Layout:** native Anvil Forms · **Deploy:** master
 **Guide** (workflow, design rules, product knowledge): `.claude/skills/innovationlead/SKILL.md`
 
 ## How to change it

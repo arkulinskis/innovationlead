@@ -1530,5 +1530,5 @@ def to_markdown(kind, title, doc, result, brief=None, lang="en"):
                 line += (" Source : [%s](%s)" if fr else " Source: [%s](%s)") % (nt["source"]["label"], nt["source"]["url"])
             out.append(line)
         out += ["", ("Corrigé par la Clinique d'Innovation Lead (règles fixes, sans IA) : " if fr else
-                     "Marked by Innovation Lead's Clinic (rule-based, no AI): ") + "https://innovationlead.yourupskill.com/#studio"]
+                     "Marked by Innovation Lead's Clinic (rule-based, no AI): ") + "https://innovation.yourupskill.com/#studio"]
     return "\n".join(out) + "\n"

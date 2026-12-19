@@ -68,7 +68,7 @@ SEO = {
   ]
  ],
  "free": True,
- "site": "https://innovationlead.yourupskill.com",
+ "site": "https://innovation.yourupskill.com",
  "updated": "2026-12-18",
  "icon": "icon-512.png",
  "colors": {

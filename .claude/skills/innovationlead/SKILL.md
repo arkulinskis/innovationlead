@@ -15,7 +15,7 @@ English id; progress, plans, certificates and the fellowship are per class. READ
 
 **Where it lives:**
 - Folder `C:\Users\arkvi\Documents\CLAUDE\innovationlead\` = the git clone of **github.com/arkulinskis/innovationlead**, branch `master`.
-  "git" layout: the folder *is* the Anvil app. Anvil pulls master; pushing is the deploy. Live: https://innovationlead.yourupskill.com.
+  "git" layout: the folder *is* the Anvil app. Anvil pulls master; pushing is the deploy. Live: https://innovation.yourupskill.com.
 - Made from `C:\Users\arkvi\Documents\CLAUDE\APP_MAKER\template-forms` (native Anvil Forms, Nov 2026). Anvil's own agent
   skills describe the same model: `client-forms`, `data-models`, `server-code`, `client-modules`, `anvil-yaml`
   (github.com/anvil-works/anvil-agent-references; see APP_MAKER/ANVIL_NOTES.md, "Native Anvil Forms").

@@ -16,7 +16,7 @@ room" (pale wall grey and graphite with one sticky-note amber). Built on [Anvil]
 Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
 
 - **App repo:** github.com/arkulinskis/innovationlead (branch `master`). Anvil pulls `master`.
-- **Live:** https://innovationlead.yourupskill.com (part of the YourUpskill academy, hub alias `/innovation`).
+- **Live:** https://innovation.yourupskill.com (part of the YourUpskill academy, hub alias `/innovation`).
 - **Siblings:** Dealcraft (the engine was ported from it), QA Mastery, Product Expert, AI Expert.
 - **No employer is named** anywhere in the course: it is a public course for the role, not for one firm.
 

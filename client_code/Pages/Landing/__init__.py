@@ -15,6 +15,8 @@ SAMPLE = {
            "modules": ["Leviers de valeur, RCI et récupération", "L'analyse de rentabilité qu'un VP Finances signe",
                        "De la liste d'achats TI à la feuille de route", "La réalisation des bénéfices"]},
 }
+YT_VIDEO = "Ud7qUj2UIIw"   # short pitch on YouTube
+YT_HOWTO = "ZVUU4hCUeag"   # step-by-step how-to on YouTube
 SAMPLE_DAYS_AGO = 12   # fallback only: the real date comes from get_catalog (sample_issued)
 
 
@@ -30,6 +32,8 @@ class Landing(LandingTemplate):
         me = state.me()
         self.guest_cta.visible, self.member_cta.visible = not me, bool(me)
         self.band_guest.visible, self.band_member.visible = not me, bool(me)
+        self.dom_nodes["yt_cover"].addEventListener("click", self._play)
+        self.dom_nodes["yt_cover_howto"].addEventListener("click", self._play_howto)
         sample = SAMPLE[state.lang()]
         self.sample_cert.cert = dict(sample, issued=str(window.Date(window.Date.now() - SAMPLE_DAYS_AGO * 86400000).toISOString()))
         state.set_control_attr(self.code_box, "aria-label", "Credential ID")
@@ -51,6 +55,19 @@ class Landing(LandingTemplate):
         self.honour_panel.items = honour
         self.no_honour.visible = not honour
         self.honour_panel.visible = bool(honour)
+
+    def _embed(self, node, vid, title):
+        """Swap a video's cover for YouTube's player (privacy-enhanced); nothing loads from YouTube before this click."""
+        self.dom_nodes[node].innerHTML = (
+            '<iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0&playsinline=1" '
+            'title="' + title + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen '
+            'referrerpolicy="strict-origin-when-cross-origin"></iframe>')
+
+    def _play(self, event):
+        self._embed("yt_frame", YT_VIDEO, "Innovation Lead video")
+
+    def _play_howto(self, event):
+        self._embed("yt_frame_howto", YT_HOWTO, "Innovation Lead how-to video")
 
     @handle("code_box", "pressed_enter")
     def code_box_pressed_enter(self, **event_args):

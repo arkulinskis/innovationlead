@@ -1,24 +1,27 @@
 <anvil-form layout="Innovation_Lead.Layouts.Shell">
   <anvil-block slot="content">
     <div class="lp">
-      <section class="lp-hero">
+      <section class="lp-hero lp-room">
         <div class="ui-wrap lp-hero-in">
           <div class="lp-pitch">
-            <h1><span class="en-only">Turn an IT shopping list into a roadmap a CFO signs.</span><span class="fr-only">Transformez une liste d&rsquo;achats TI en feuille de route qu&rsquo;un VP Finances signe.</span></h1>
-            <p class="lead en-only">Free training for strategy and innovation leads, pre-sales consultants and forward-deployed engineers at AI, data and software firms: win enterprise deals and RFPs, build the business case, tell AI hype from impact, and run the room with executives. Ten minutes a module by default, as deep as you want by choice.</p>
-            <p class="lead fr-only">Une formation gratuite pour les leads stratégie et innovation, les conseillers avant-vente et les ingénieurs déployés chez le client, dans les firmes d&rsquo;IA, de données et de logiciels : remporter les grands comptes et les appels d&rsquo;offres, bâtir l&rsquo;analyse de rentabilité, distinguer la mode de l&rsquo;impact en IA et tenir la salle devant la direction. Dix minutes par module par défaut, aussi loin que vous voulez au besoin.</p>
-            <div class="lp-cta" anvil:name="guest_cta">
-              <a class="ui-btn primary lg" href="#check"><i class="ic ic-target"></i><span class="en-only">Where are my gaps? 3 minutes</span><span class="fr-only">Où sont mes lacunes? 3 minutes</span></a>
-              <a class="ui-btn lg" href="#auth/signup"><span class="en-only">Start free</span><span class="fr-only">Commencer gratuitement</span> <i class="ic ic-arrow"></i></a>
-            </div>
-            <div class="lp-cta" anvil:name="member_cta">
-              <a class="ui-btn primary lg" href="#home"><span class="en-only">Your dashboard</span><span class="fr-only">Votre tableau de bord</span> <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#check"><i class="ic ic-target"></i><span class="en-only">Where are my gaps?</span><span class="fr-only">Où sont mes lacunes?</span></a>
+            <h1><span class="en-only">Meet the client before you meet the client.</span><span class="fr-only">Rencontrez le client avant la vraie rencontre.</span></h1>
+            <p class="lead en-only">Five people, one hour, and a brief that hides the real problem: ask, and watch who leans in. Behind it is a free course on enterprise deals, business cases, AI and executives, ten minutes a module.</p>
+            <p class="lead fr-only">Cinq personnes, une heure, et une demande qui cache le vrai problème : posez vos questions et voyez qui s&rsquo;ouvre. Derrière, une formation gratuite sur les grands comptes, la rentabilité, l&rsquo;IA et la direction, à dix minutes par module.</p>
+            <div class="lp-cta">
+              <a class="ui-btn primary lg" anvil:dom-node="ws_go"><span class="en-only">Run the workshop</span><span class="fr-only">Animer l&rsquo;atelier</span> <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg" href="#auth/signup" anvil:name="guest_cta"><span class="en-only">Start free</span><span class="fr-only">Commencer</span></a>
+              <a class="ui-btn lg" href="#home" anvil:name="member_cta"><span class="en-only">Your dashboard</span><span class="fr-only">Votre tableau de bord</span></a>
             </div>
             <p class="small muted lp-classes"><span class="en-only">Two separate classes, written for their clients: <a href="#fr">Classe en français (Québec)</a>.</span><span class="fr-only">Deux classes distinctes, écrites pour leurs clients : <a href="#en">English class</a>.</span></p>
           </div>
-          <div class="lp-diagram">
-            <anvil-component type="Innovation_Lead.Components.StrategyWall" name="wall"></anvil-component>
+          <div class="lp-scene">
+            <anvil-component type="Innovation_Lead.Components.Room" name="stage"></anvil-component>
+            <ul class="lp-moods" anvil:dom-node="moods"></ul>
+            <div class="lp-turn">
+              <div><p class="small muted"><b><span class="en-only">Example.</span><span class="fr-only">Exemple.</span></b> <span anvil:dom-node="ws_where"></span></p>
+                <div class="pk-latest" role="status" anvil:dom-node="ws_latest"></div></div>
+              <div><p class="small muted" anvil:dom-node="ws_next"></p><anvil-component type="RepeatingPanel" name="turn_panel" prop:item_template="Innovation_Lead.Items.PkOption" prop:role='["pk-opts"]'></anvil-component></div>
+            </div>
           </div>
         </div>
         <div class="ui-wrap">
@@ -27,8 +30,30 @@
             <div><dt>Modules</dt><dd anvil:dom-node="n_modules">32</dd></div>
             <div><dt>Hours of Essentials</dt><dd anvil:dom-node="n_hours">5.3</dd></div>
             <div><dt>Case files</dt><dd anvil:dom-node="n_cases">24</dd></div>
-            <div><dt>The course</dt><dd>$0</dd></div>
           </dl>
+        </div>
+      </section>
+
+      <section class="lp-section" id="practice">
+        <div class="ui-wrap">
+          <h2 class="lp-h"><span class="en-only">Answer first, then compare</span><span class="fr-only">Répondez d&rsquo;abord, comparez ensuite</span></h2>
+          <p class="lp-sub en-only">That&rsquo;s how every exercise works. No account needed to try them.</p>
+          <p class="lp-sub fr-only">Tous les exercices fonctionnent ainsi. Aucun compte requis pour les essayer.</p>
+          <div class="lp-two-lists"><anvil-component type="RepeatingPanel" name="ex_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component><anvil-component type="RepeatingPanel" name="ex2_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component></div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="roadmap">
+        <div class="ui-wrap lp-hero-in lp-road">
+          <div>
+            <h2 class="lp-h"><span class="en-only">Turn an IT shopping list into a roadmap a CFO signs</span><span class="fr-only">Transformez une liste d&rsquo;achats TI en feuille de route qu&rsquo;un VP Finances signe</span></h2>
+            <p class="lp-sub en-only">The client sends eight wishes. You leave with a now, a next and a later, and two wishes parked with a reason.</p>
+            <p class="lp-sub fr-only">Le client envoie huit souhaits. Vous repartez avec un maintenant, un ensuite et un plus tard, et deux souhaits mis de côté avec une raison.</p>
+            <a class="ui-btn en-only" href="#module/value-roadmap">Read the roadmap module</a><a class="ui-btn fr-only" href="#module/fr-value-roadmap">Lire le module sur la feuille de route</a>
+          </div>
+          <div class="lp-diagram">
+            <anvil-component type="Innovation_Lead.Components.StrategyWall" name="wall"></anvil-component>
+          </div>
         </div>
       </section>
 
@@ -65,34 +90,6 @@
               <p>Un gros chiffre attire un gros doute. Montrez le délai de récupération en mois, une fourchette avec les hypothèses qui la font bouger, et ce qui arrive si l&rsquo;adoption n&rsquo;est que la moitié du plan. Un VP Finances fait confiance à l&rsquo;analyse qui montre son propre risque.</p></div>
             <figcaption class="small muted">Une des 96 décisions de chaque classe.</figcaption>
           </figure>
-        </div>
-      </section>
-
-      <section class="lp-section lp-room" id="practice">
-        <div class="ui-wrap">
-          <h2 class="lp-h"><span class="en-only">Sit in the room before the client does</span><span class="fr-only">Entrez dans la salle avant le client</span></h2>
-          <p class="lp-sub en-only">One hour, five people, and a brief that names a product instead of a problem. Ask a question below and watch who leans in.</p>
-          <p class="lp-sub fr-only">Une heure, cinq personnes, et une demande qui nomme un produit plutôt qu&rsquo;un problème. Posez une question ci-dessous et regardez qui se penche vers vous.</p>
-        </div>
-        <div class="pk-stage"><anvil-component type="Innovation_Lead.Components.Room" name="stage"></anvil-component>
-          <p class="pk-clock"><b anvil:dom-node="clock"></b> <span>minutes left</span></p></div>
-        <div class="ui-wrap pk-ws-grid">
-          <div class="main">
-            <p><b><span class="en-only">Example.</span><span class="fr-only">Exemple.</span></b> <span anvil:dom-node="ws_situation"></span></p>
-            <div class="pk-latest" role="status" anvil:dom-node="ws_latest"></div>
-            <div class="lp-room-ask"><anvil-component type="RepeatingPanel" name="turn_panel" prop:item_template="Innovation_Lead.Items.PkOption" prop:role='["pk-opts"]'></anvil-component></div>
-            <a class="ui-btn primary lg" anvil:dom-node="ws_go"><span class="en-only">Play the whole hour</span><span class="fr-only">Jouer l&rsquo;heure au complet</span> <i class="ic ic-arrow"></i></a>
-          </div>
-          <aside><h3>In the room</h3><anvil-component type="RepeatingPanel" name="people_panel" prop:item_template="Innovation_Lead.Items.PkPerson" prop:role='["pk-people"]'></anvil-component></aside>
-        </div>
-      </section>
-
-      <section class="lp-section" id="exercises">
-        <div class="ui-wrap">
-          <h2 class="lp-h"><span class="en-only">Answer first, then compare</span><span class="fr-only">Répondez d&rsquo;abord, comparez ensuite</span></h2>
-          <p class="lp-sub en-only">That&rsquo;s how every exercise works. No account needed to try them.</p>
-          <p class="lp-sub fr-only">Tous les exercices fonctionnent ainsi. Aucun compte requis pour les essayer.</p>
-          <div class="lp-two-lists"><anvil-component type="RepeatingPanel" name="ex_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component><anvil-component type="RepeatingPanel" name="ex2_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component></div>
         </div>
       </section>
 

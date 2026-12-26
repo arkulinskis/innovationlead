@@ -965,7 +965,7 @@ native_deps:
   head_html: |
     <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
     <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
-    <script defer src="_/theme/il-nd.js?v=5c2fdd7d17"></script>
+    <script defer src="_/theme/il-nd.js?v=e928383777"></script>
     <script src="_/theme/legal-kit.js?v=d62cfd2e99"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/innovationlead.json and run seo.py, not here) -->
     <link rel="canonical" href="https://innovation.yourupskill.com/">
@@ -1029,7 +1029,7 @@ native_deps:
     <script src="_/theme/px-labs.js?v=6b7871116a"></script>
     <link rel="stylesheet" href="_/theme/il-labs.css?v=3a07813356">
     <link rel="stylesheet" href="_/theme/il-studio.css?v=9e5c106ce9">
-    <link rel="stylesheet" href="_/theme/il-nd.css?v=b94f9b02c3">
+    <link rel="stylesheet" href="_/theme/il-nd.css?v=6c3c88b765">
     <script src="_/theme/il-fr.js?v=95342f44b9"></script>
     <script src="_/theme/app-kit.js?v=fb6868d3be"></script>
     <script src="_/theme/il-lang.js?v=e76f61f4ce"></script>

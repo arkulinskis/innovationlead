@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import TrackCardTemplate
-from ... import px
+from ... import desk, px
 
 
 class TrackCard(TrackCardTemplate):
@@ -19,6 +19,7 @@ class TrackCard(TrackCardTemplate):
         n["role"].textContent = t.get("role") or ""
         n["title"].textContent = t.get("title") or ""
         n["blurb"].textContent = t.get("blurb") or ""
+        desk.fill(n["mods"], *[desk.el("li", "", m["title"]) for m in t.get("modules") or []])   # shown on the landing
         self.bar_box.visible = bool(s.get("started"))
         self.bar.pct = s.get("pct") or 0
         self.bar.label = "%s progress" % t.get("title")

@@ -6,16 +6,16 @@
    neutral = forearms on the table. lean = forward, hands out. */
 (function () {
   'use strict';
-  var SEATS = [[-2.42, 0.3, 1.2], [-1.22, -1.24, 0.38], [0, -1.42, 0], [1.22, -1.24, -0.38], [2.42, 0.3, -1.2]];   // x, z, turn
+  var SEATS = [[-1.82, 0.16, 1.22], [-1.04, -1.0, 0.5], [0, -1.26, 0], [1.04, -1.0, -0.5], [1.82, 0.16, -1.22]];   // x, z, turn
   var LOOK = [ // skin, hair, top, hair style
     ['#c98e6b', '#3a2a22', '#5d7f78', 'bob'], ['#8a5a3c', '#1d1815', '#3f5f86', 'short'], ['#e2b595', '#a9a29a', '#8b5e4a', 'bun'],
     ['#b97a56', '#241c18', '#6f6a93', 'short'], ['#efc7a9', '#8a4b2a', '#7d8a4e', 'long']];
-  var POSE = { // lean (rad, + = towards the table), head pitch, head yaw, then the hands in the body's own space (x mirrored for the left)
-    closed: { lean: -0.2, pitch: -0.03, yaw: 0.5, fold: 1, hx: -0.13, hy: 0.98, hz: 0.27 },
-    quiet: { lean: -0.03, pitch: 0.34, yaw: 0, fold: 0, hx: 0.1, hy: 0.68, hz: 0.34 },
-    neutral: { lean: 0.05, pitch: 0.05, yaw: 0, fold: 0, hx: 0.17, hy: 0.86, hz: 0.52 },
-    lean: { lean: 0.3, pitch: -0.12, yaw: 0, fold: 0, hx: 0.2, hy: 0.86, hz: 0.74 } };
-  var KEYS = ['lean', 'pitch', 'yaw', 'fold', 'hx', 'hy', 'hz'];
+  var POSE = { // lean (rad, + = towards the table), head pitch, head yaw, body turn, then the hands in the body's own space (x mirrored for the left)
+    closed: { lean: -0.26, pitch: -0.05, yaw: 0.62, twist: 0.42, fold: 1, hx: -0.13, hy: 0.98, hz: 0.25 },
+    quiet: { lean: 0.02, pitch: 0.5, yaw: 0, twist: 0, fold: 0, hx: 0.07, hy: 0.68, hz: 0.32 },
+    neutral: { lean: 0.06, pitch: 0.04, yaw: 0, twist: 0, fold: 0, hx: 0.17, hy: 0.88, hz: 0.5 },
+    lean: { lean: 0.42, pitch: -0.12, yaw: 0, twist: 0, fold: 0, hx: 0.21, hy: 0.9, hz: 0.76 } };
+  var KEYS = ['lean', 'pitch', 'yaw', 'twist', 'fold', 'hx', 'hy', 'hz'];
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function first(p) { return String(p.name).split(' ')[0]; }
@@ -56,39 +56,66 @@
     box.innerHTML = still(state);
     if (!window.ND) return { update: function (s) { box.innerHTML = still(s); }, dispose: function () {} };
     var stage = ND.stage(el, {
-      fov: 34, camera: [0, 2.5, 5.7], look: [0, 1.28, -0.7],
+      fov: 30, camera: [0, 2.7, 6], look: [0, 1.26, -0.5],
       build: function (ctx) {
         var T = ctx.THREE, S = ctx.scene, mats = {}, sphere = new T.SphereGeometry(1, 20, 14), tube = new T.CylinderGeometry(1, 1, 1, 12), cube = new T.BoxGeometry(1, 1, 1);
         function mat(hex, rough) { var k = hex + rough; return mats[k] || (mats[k] = new T.MeshStandardMaterial({ color: hex, roughness: rough == null ? 0.85 : rough })); }
         function mesh(geo, m, parent, x, y, z, sx, sy, sz) {
-          var o = new T.Mesh(geo, m); o.position.set(x || 0, y || 0, z || 0); if (sx) o.scale.set(sx, sy, sz); (parent || S).add(o); return o;
+          var o = new T.Mesh(geo, m); o.position.set(x || 0, y || 0, z || 0); if (sx) o.scale.set(sx, sy, sz); o.castShadow = o.receiveShadow = !m.isMeshBasicMaterial; (parent || S).add(o); return o;
         }
-        var tint = { wall: new T.MeshStandardMaterial({ roughness: 0.95 }), board: new T.MeshStandardMaterial({ roughness: 0.7 }), frame: new T.MeshStandardMaterial({ roughness: 0.6 }),
-          floor: new T.MeshStandardMaterial({ roughness: 1 }), chair: new T.MeshStandardMaterial({ roughness: 0.8 }), shade: new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.13, depthWrite: false }) };
-        var sky = new T.HemisphereLight(0xffffff, 0x8d8478, 1.7), sun = new T.DirectionalLight(0xfff2dc, 2.1), fill = new T.DirectionalLight(0xdfe8ff, 0.6);
-        sun.position.set(-3.5, 6, 5); fill.position.set(4, 3, 4); S.add(sky, sun, fill);
+        /* a box with rounded, bevelled edges: w x h is its outline, d its thickness (along z) */
+        function slab(w, h, d, r, bev) {
+          var s = new T.Shape(), x = w / 2 - bev, y = h / 2 - bev; r = Math.min(r, x, y);
+          s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y);
+          s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y);
+          var g = new T.ExtrudeGeometry(s, { depth: Math.max(0.001, d - bev * 2), bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 3, curveSegments: 8 }); g.translate(0, 0, -(d - bev * 2) / 2); return g;
+        }
+        /* a round spot that fades to nothing: the floor's end and the shade where something touches it */
+        function fade(inner) {
+          var c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 256; var q = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+          q.addColorStop(0, '#fff'); q.addColorStop(inner, '#fff'); q.addColorStop(inner + (1 - inner) * 0.5, '#5a5a5a'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(0, 0, 256, 256); return new T.CanvasTexture(c);
+        }
+        var tint = { board: new T.MeshStandardMaterial({ roughness: 0.7 }), frame: new T.MeshStandardMaterial({ roughness: 0.6 }),
+          floor: new T.MeshStandardMaterial({ roughness: 1, transparent: true, depthWrite: false, alphaMap: fade(0.3) }), pane: new T.MeshBasicMaterial({ color: '#fff' }), leaf: new T.MeshStandardMaterial({ color: '#5c7a4a', roughness: 0.8 }), chair: new T.MeshStandardMaterial({ roughness: 0.8 }), shade: new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.2, depthWrite: false, alphaMap: fade(0.15) }) };
+        ctx.renderer.shadowMap.enabled = true; ctx.renderer.shadowMap.type = T.PCFSoftShadowMap;
+        var sky = new T.HemisphereLight(0xffffff, 0x8d8478, 1.1), sun = new T.DirectionalLight(0xffe7bd, 3), fill = new T.DirectionalLight(0xdfe8ff, 0.7);
+        sun.position.set(-4.6, 4.8, 2.6); sun.target.position.set(0, 0.6, -0.5); fill.position.set(4, 3, 4); S.add(sky, sun, sun.target, fill);
+        sun.castShadow = true; sun.shadow.mapSize.setScalar(ctx.small ? 1024 : 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; sun.shadow.radius = 5;
+        var sc = sun.shadow.camera; sc.left = sc.bottom = -3.6; sc.right = sc.top = 3.6; sc.near = 1; sc.far = 13;
         function theme() {
           var surface = ctx.color('--c-surface', '#fff'), dark = surface.r + surface.g + surface.b < 1;
-          tint.wall.color.set(dark ? '#3b3730' : '#d9d5cb'); tint.board.color.set(dark ? '#d8d3c8' : '#fbfaf7'); tint.frame.color.set('#4a443b');
-          tint.floor.color.set(dark ? '#2c2822' : '#bdb5a6'); tint.chair.color.set(dark ? '#57514a' : '#6b645a');
-          sky.intensity = dark ? 1.6 : 1.8; sun.intensity = dark ? 2.1 : 2.1; tint.shade.opacity = dark ? 0.28 : 0.13;
+          tint.board.color.set(dark ? '#e6e1d6' : '#ffffff'); tint.frame.color.set(dark ? '#6b6357' : '#4a443b'); tint.pane.color.set(dark ? '#f3d9a4' : '#fff4d6');
+          tint.floor.color.set(dark ? '#544c40' : '#d9d0bd'); tint.chair.color.set(dark ? '#4d6a78' : '#4f6b78');
+          sky.intensity = dark ? 0.9 : 1.35; sun.intensity = dark ? 2.9 : 2.6; tint.shade.opacity = dark ? 0.5 : 0.3;
         }
         theme();
-        // the room
-        mesh(cube, tint.wall, S, 0, 2.2, -2.45, 26, 5, 0.1); mesh(cube, tint.floor, S, 0, -0.05, 1, 26, 0.1, 8);
-        mesh(cube, tint.frame, S, 0, 2.28, -2.37, 5.02, 1.2, 0.05); mesh(cube, tint.board, S, 0, 2.28, -2.33, 4.9, 1.08, 0.05);
-        // the clock: the hand shows the minutes used
-        var clock = new T.Group(); clock.position.set(3.1, 2.4, -2.36); S.add(clock);
-        var rim = mesh(tube, tint.frame, clock, 0, 0, 0, 0.36, 0.06, 0.36), face = mesh(tube, tint.board, clock, 0, 0, 0.02, 0.32, 0.06, 0.32); rim.rotation.x = face.rotation.x = Math.PI / 2;
-        for (var k = 0; k < 4; k++) { var a = k * Math.PI / 2; mesh(cube, tint.frame, clock, Math.sin(a) * 0.26, Math.cos(a) * 0.26, 0.06, k % 2 ? 0.07 : 0.025, k % 2 ? 0.025 : 0.07, 0.01); }
-        var hand = new T.Group(); hand.position.z = 0.075; clock.add(hand); mesh(cube, mat('#b42318', 0.5), hand, 0, 0.11, 0, 0.028, 0.25, 0.01);
-        // the table
-        var oak = mat('#b98a56', 0.55); mesh(cube, oak, S, 0, 0.76, -0.02, 3.75, 0.07, 1.5);
-        [-1.4, 1.4].forEach(function (x) { mesh(cube, tint.frame, S, x, 0.37, -0.02, 0.09, 0.72, 0.9); });
-        mesh(cube, mat('#f4f1ea'), S, -0.55, 0.803, 0.35, 0.3, 0.008, 0.42).rotation.y = 0.2; mesh(cube, mat('#f4f1ea'), S, 0.85, 0.803, -0.2, 0.3, 0.008, 0.42).rotation.y = -0.3;
-        [[-1.35, 0.42], [0.35, -0.4], [1.5, 0.3]].forEach(function (p) { mesh(tube, mat('#e9e4d8', 0.4), S, p[0], 0.85, p[1], 0.045, 0.11, 0.045); });
+        // the set: a floor that fades out, a whiteboard on a stand, a window that gives the light, a plant
+        var ground = mesh(new T.CircleGeometry(1, 64), tint.floor, S, 0, 0, -0.5, 3.0, 2.0, 1); ground.rotation.x = -Math.PI / 2; ground.castShadow = false; ground.renderOrder = -2;
+        function contact(x, z, w, d) { var m = mesh(new T.CircleGeometry(1, 32), tint.shade, S, x, 0.006, z, w, d, 1); m.rotation.x = -Math.PI / 2; m.renderOrder = -1; }
+        contact(0, -0.05, 1.5, 0.95); contact(-2.35, -1.75, 0.6, 0.3); contact(2.4, -1.6, 0.42, 0.34); contact(0, -2.15, 1.7, 0.32);
+        mesh(slab(3.02, 1.34, 0.07, 0.06, 0.02), tint.frame, S, 0, 2.3, -2.16); mesh(slab(2.9, 1.22, 0.04, 0.03, 0.008), tint.board, S, 0, 2.3, -2.12); mesh(slab(1.5, 0.05, 0.12, 0.02, 0.012), tint.frame, S, 0, 1.62, -2.07);
+        [-1.3, 1.3].forEach(function (x) { mesh(tube, tint.frame, S, x, 0.85, -2.17, 0.03, 1.66, 0.03); mesh(slab(0.07, 0.6, 0.05, 0.03, 0.015), tint.frame, S, x, 0.03, -2.14).rotation.x = Math.PI / 2; });
+        var win = new T.Group(); win.position.set(-2.38, 0, -1.78); win.rotation.y = 0.5; S.add(win);
+        [[-0.2, 1], [0.2, 1], [-0.2, 1.72], [0.2, 1.72], [-0.2, 2.44], [0.2, 2.44]].forEach(function (p) { mesh(cube, tint.pane, win, p[0], p[1], 0, 0.36, 0.67, 0.02); });
+        [-0.415, 0, 0.415].forEach(function (x) { mesh(cube, tint.frame, win, x, 1.42, 0, x ? 0.06 : 0.035, 2.84, 0.07); }); [0.03, 0.62, 1.36, 2.08, 2.81].forEach(function (y) { mesh(cube, tint.frame, win, 0, y, 0, 0.89, y > 1 && y < 2.5 ? 0.035 : 0.06, 0.07); });
+        mesh(cube, tint.frame, win, 0, 0.33, 0, 0.8, 0.55, 0.04);
+        mesh(new T.CylinderGeometry(0.2, 0.15, 0.36, 24), mat('#c9764a', 0.8), S, 2.4, 0.18, -1.6);
+        for (var lf = 0; lf < 11; lf++) { var ang = lf * 2.4, up1 = 0.35 + (lf % 4) * 0.17, le = mesh(sphere, tint.leaf, S, 2.4 + Math.cos(ang) * 0.17, 0.4 + up1, -1.6 + Math.sin(ang) * 0.17, 0.065, 0.3, 0.018); le.rotation.set(Math.sin(ang) * 0.5, -ang, -Math.cos(ang) * 0.5); }
+        // the table: one oval top with a rounded edge on two feet
+        var oak = mat('#b98a56', 0.5), oval = new T.Shape(); oval.absellipse(0, 0, 1.5, 0.78, 0, Math.PI * 2);
+        var topGeo = new T.ExtrudeGeometry(oval, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.03, bevelSegments: 4, curveSegments: 48 }); topGeo.rotateX(-Math.PI / 2);
+        mesh(topGeo, oak, S, 0, 0.745, -0.05);
+        [-0.75, 0.75].forEach(function (x) { mesh(tube, tint.frame, S, x, 0.38, -0.05, 0.055, 0.72, 0.055); mesh(slab(0.1, 0.8, 0.045, 0.04, 0.015), tint.frame, S, x, 0.03, -0.05).rotation.x = Math.PI / 2; });
+        [[-0.62, 0.2, 0.25], [0.78, -0.28, -0.3], [-0.45, -0.42, -0.1]].forEach(function (p) { mesh(cube, mat('#f4f1ea'), S, p[0], 0.801, p[1], 0.22, 0.006, 0.3).rotation.y = p[2]; });
+        [[-1.0, 0.24], [0.28, -0.44], [1.12, 0.2]].forEach(function (p) { mesh(tube, mat('#e9e4d8', 0.35), S, p[0], 0.85, p[1], 0.04, 0.1, 0.04); mesh(tube, mat('#3d2a1c', 0.4), S, p[0], 0.898, p[1], 0.034, 0.006, 0.034); });
         // you, at the near end: an open notebook and a pen
-        mesh(cube, mat('#26241f'), S, 0.12, 0.803, 0.52, 0.5, 0.012, 0.3); mesh(cube, mat('#ffffff'), S, 0.12, 0.812, 0.52, 0.46, 0.01, 0.26); mesh(tube, mat('#f2b705', 0.4), S, 0.47, 0.81, 0.5, 0.012, 0.24, 0.012).rotation.set(Math.PI / 2, 0, 0.5);
+        mesh(slab(0.44, 0.28, 0.014, 0.02, 0.004), mat('#26241f'), S, 0.12, 0.806, 0.38).rotation.x = -Math.PI / 2; mesh(cube, mat('#ffffff'), S, 0.12, 0.815, 0.38, 0.4, 0.008, 0.24); mesh(tube, mat('#f2b705', 0.4), S, 0.42, 0.81, 0.36, 0.01, 0.2, 0.01).rotation.set(Math.PI / 2, 0, 0.5);
+        // the clock stands on the table: its hand shows the minutes used
+        var clock = new T.Group(); clock.position.set(0.66, 0.93, 0.18); clock.rotation.set(-0.2, -0.12, 0); clock.scale.setScalar(0.42); S.add(clock);
+        var rim = mesh(tube, tint.frame, clock, 0, 0, 0, 0.36, 0.14, 0.36), face = mesh(tube, tint.board, clock, 0, 0, 0.05, 0.31, 0.06, 0.31); rim.rotation.x = face.rotation.x = Math.PI / 2;
+        for (var k = 0; k < 4; k++) { var a = k * Math.PI / 2; mesh(cube, tint.frame, clock, Math.sin(a) * 0.24, Math.cos(a) * 0.24, 0.085, k % 2 ? 0.07 : 0.025, k % 2 ? 0.025 : 0.07, 0.01); }
+        var hand = new T.Group(); hand.position.z = 0.095; clock.add(hand); mesh(cube, mat('#b42318', 0.5), hand, 0, 0.1, 0, 0.034, 0.23, 0.01);
+        var seatGeo = slab(0.5, 0.48, 0.08, 0.14, 0.03), backGeo = slab(0.48, 0.5, 0.07, 0.16, 0.03);
         var marker = mesh(new T.ConeGeometry(0.075, 0.13, 4), new T.MeshBasicMaterial({ color: '#f2b705' }), S, 0, 1.6, 0); marker.rotation.x = Math.PI; marker.visible = false;   // over whoever spoke last
 
         var up = new T.Vector3(0, 1, 0), v = new T.Vector3();
@@ -96,15 +123,16 @@
         function person(p, i) {
           var L = LOOK[i % LOOK.length], seat = SEATS[i], g = new T.Group(); g.position.set(seat[0], 0, seat[1]); g.rotation.y = seat[2]; S.add(g);
           var skin = mat(L[0], 0.7), top = mat(L[2]), hair = mat(L[1], 0.9), dark = mat('#38342e');
-          mesh(new T.CircleGeometry(0.46, 24), tint.shade, g, 0, 0.006, 0.05).rotation.x = -Math.PI / 2;
-          mesh(cube, tint.chair, g, 0, 0.44, 0, 0.5, 0.06, 0.48); mesh(cube, tint.chair, g, 0, 0.8, -0.27, 0.46, 0.44, 0.05); var side = i === 0 || i === 4; if (side) mesh(tube, tint.frame, g, 0, 0.22, 0, 0.035, 0.44, 0.035);
+          contact(seat[0], seat[1], 0.52, 0.52);
+          mesh(seatGeo, tint.chair, g, 0, 0.44, 0).rotation.x = -Math.PI / 2; mesh(backGeo, tint.chair, g, 0, 0.86, -0.29).rotation.x = -0.1; mesh(slab(0.07, 0.4, 0.04, 0.02, 0.01), tint.frame, g, 0, 0.58, -0.3);
+          mesh(tube, tint.frame, g, 0, 0.23, 0, 0.03, 0.38, 0.03); for (var sp = 0; sp < 5; sp++) { var b5 = sp * 1.2566; limb(mesh(tube, tint.frame, g), new T.Vector3(0, 0.07, 0), new T.Vector3(Math.sin(b5) * 0.27, 0.03, Math.cos(b5) * 0.27), 0.02); }
           [-0.1, 0.1].forEach(function (x) {
-            limb(mesh(tube, dark, g), new T.Vector3(x, 0.54, 0), new T.Vector3(x * 1.2, 0.53, 0.42), 0.078);
-            if (side) limb(mesh(tube, dark, g), new T.Vector3(x * 1.2, 0.53, 0.42), new T.Vector3(x * 1.2, 0.06, 0.4), 0.062); });
+            limb(mesh(tube, dark, g), new T.Vector3(x, 0.54, 0), new T.Vector3(x * 1.2, 0.53, 0.42), 0.078); mesh(sphere, dark, g, x * 1.2, 0.53, 0.42, 0.078, 0.078, 0.078);
+            limb(mesh(tube, dark, g), new T.Vector3(x * 1.2, 0.53, 0.42), new T.Vector3(x * 1.2, 0.08, 0.36), 0.06); mesh(sphere, mat('#1f1c18', 0.5), g, x * 1.2, 0.05, 0.43, 0.055, 0.045, 0.12); });
           var body = new T.Group(); body.position.set(0, 0.5, -0.03); g.add(body);
           mesh(sphere, top, body, 0, 0.08, 0, 0.19, 0.15, 0.145); mesh(new T.CylinderGeometry(0.2, 0.17, 0.42, 18), top, body, 0, 0.26, 0, 1, 1, 0.68); mesh(sphere, top, body, 0, 0.46, 0, 0.215, 0.085, 0.135);
           mesh(tube, skin, body, 0, 0.56, 0.005, 0.052, 0.12, 0.052);
-          var head = new T.Group(); head.position.set(0, 0.7, 0.02); body.add(head);
+          var head = new T.Group(); head.position.set(0, 0.715, 0.02); head.scale.setScalar(1.16); body.add(head);
           mesh(sphere, skin, head, 0, 0.02, 0, 0.108, 0.137, 0.118); mesh(sphere, skin, head, 0, 0, 0.115, 0.017, 0.024, 0.022);
           [-0.041, 0.041].forEach(function (x) { mesh(sphere, mat('#1d1815', 0.4), head, x, 0.032, 0.107, 0.0115, 0.0145, 0.008); });
           mesh(new T.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), hair, head, 0, 0.045, -0.016, 0.121, 0.125, 0.127).rotation.x = -0.3;
@@ -113,16 +141,16 @@
           var arms = [-1, 1].map(function (s) { return { s: s, upper: mesh(tube, top, g), fore: mesh(tube, top, g), elbow: mesh(sphere, top, g, 0, 0, 0, 0.05, 0.05, 0.05), hand: mesh(sphere, skin, g, 0, 0, 0, 0.042, 0.06, 0.03) }; });
           g.traverse(function (o) { if (o.isMesh) o.userData.person = p.id; });
           ctx.pickables.push(g);
-          return { id: p.id, g: g, body: body, head: head, arms: arms, now: null, goal: POSE[p.mood] || POSE.neutral, turn: seat[2], phase: i * 1.7 };
+          return { id: p.id, g: g, body: body, head: head, arms: arms, now: null, goal: POSE[p.mood] || POSE.neutral, turn: seat[2], away: seat[2] < 0 ? -1 : 1, phase: i * 1.7 };
         }
         var folk = state.people.map(person), sh = new T.Vector3(), hd = new T.Vector3(), el2 = new T.Vector3(), tmp = new T.Vector3(), out = new T.Vector3();
         function pose(f, t) {
           var n = f.now, breath = t == null ? 0 : Math.sin(t * 1.5 + f.phase) * 0.006;
-          f.body.rotation.x = n.lean + breath; f.body.updateMatrix();
-          f.head.rotation.set(n.pitch - n.lean * 0.6, n.yaw - f.turn * 0.25 * (1 - Math.min(1, Math.abs(n.yaw) * 2)), 0);
+          f.body.rotation.set(n.lean + breath, n.twist * f.away, 0); f.body.updateMatrix();
+          f.head.rotation.set(n.pitch - n.lean * 0.6, n.yaw * f.away - f.turn * 0.25 * (1 - Math.min(1, Math.abs(n.yaw) * 2)), 0);
           f.arms.forEach(function (a) {
             sh.set(a.s * 0.205, 0.44, 0).applyMatrix4(f.body.matrix);
-            if (n.fold > 0.5) hd.set(-a.s * 0.13, n.hy + a.s * 0.035, n.hz + a.s * 0.02); else hd.set(a.s * n.hx, n.hy, n.hz);
+            if (n.fold > 0.5) hd.set(-a.s * 0.08, n.hy + a.s * 0.035, n.hz + a.s * 0.02); else hd.set(a.s * n.hx, n.hy, n.hz); if (n.fold > 0.5) hd.applyAxisAngle(up, n.twist * f.away);
             var U = 0.27, F = 0.27; tmp.subVectors(hd, sh); var d = Math.min(tmp.length(), U + F - 0.005); tmp.normalize(); hd.copy(sh).addScaledVector(tmp, d);
             var along = (U * U - F * F + d * d) / (2 * d), h = Math.sqrt(Math.max(0, U * U - along * along));
             out.set(a.s * (n.fold > 0.5 ? 0.55 : 0.5), -1, n.fold > 0.5 ? 0.25 : -0.35); out.addScaledVector(tmp, -out.dot(tmp)).normalize();
@@ -131,16 +159,16 @@
             a.hand.quaternion.copy(a.fore.quaternion); tmp.subVectors(hd, el2).normalize(); a.hand.position.copy(hd).addScaledVector(tmp, 0.045);   // the hand continues the forearm
           });
         }
-        var notes = [], used = 0, usedNow = 0, noteGeo = new T.PlaneGeometry(0.62, 0.62);
+        var notes = [], used = 0, usedNow = 0, noteGeo = new T.PlaneGeometry(0.54, 0.54);
         function apply(s, jump) {
           s.people.forEach(function (p, i) { var f = folk[i]; if (!f) return; f.goal = POSE[p.mood] || POSE.neutral; if (jump || !f.now) f.now = Object.assign({}, f.goal); });
           while (notes.length > s.wall.length) { var gone = notes.pop(); S.remove(gone); gone.material.map.dispose(); gone.material.dispose(); }
           for (var i = notes.length; i < s.wall.length; i++) {
             var m = new T.Mesh(noteGeo, new T.MeshStandardMaterial({ map: noteTexture(T, s.wall[i]), roughness: 0.9 }));
-            m.userData.home = [-1.98 + i * 0.66, 2.28 + (i % 2 ? -0.1 : 0.1), -2.29]; m.userData.age = jump ? 1 : 0; m.rotation.z = (i % 3 - 1) * 0.045; S.add(m); notes.push(m);
+            m.userData.home = [-1.1 + (i % 5) * 0.55, (i < 5 ? 2.6 : 2.03) + (i % 2 ? -0.03 : 0.02), -2.085 + i * 0.001]; m.userData.age = jump ? 1 : 0; m.rotation.z = (i % 3 - 1) * 0.045; m.receiveShadow = true; S.add(m); notes.push(m);
           }
           used = (s.minutes - s.left) / s.minutes; if (jump) usedNow = used;
-          var who = folk.find(function (f) { return f.id === s.speaker; }); marker.visible = !!who; if (who) marker.position.set(who.g.position.x, 1.57, who.g.position.z);
+          var who = folk.find(function (f) { return f.id === s.speaker; }); marker.visible = !!who; if (who) marker.position.set(who.g.position.x, 1.68, who.g.position.z);
         }
         function settle(k, t) {
           folk.forEach(function (f) { KEYS.forEach(function (q) { f.now[q] += (f.goal[q] - f.now[q]) * k; }); pose(f, t); });
@@ -151,7 +179,7 @@
         api = { apply: apply, theme: theme, snap: function () { settle(1, null); notes.forEach(function (m) { m.userData.age = 1; }); settle(1, null); } };
         return {
           frame: function (t, dt) { if (!ctx.still) settle(1 - Math.exp(-dt * 5), t); },
-          resize: function (w, h) { var r = w / h, z = r < 1.75 ? 5.7 * Math.min(1.9, 1.75 / r) : 5.7; ctx.camera.position.set(0, 2.5 + (z - 5.7) * 0.12, z); ctx.camera.lookAt(0, 1.28, -0.7); },
+          resize: function (w, h) { var r = w / h, z = 6.35 * Math.max(1, Math.min(2, 1.42 / r)); ctx.camera.position.set(0, 2.7 + (z - 6) * 0.2, z); ctx.camera.lookAt(0, 1.26, -0.5); },
           pick: function (o) { if (onPick && o.userData.person) onPick(o.userData.person); },
           dispose: function () { api = null; }
         };

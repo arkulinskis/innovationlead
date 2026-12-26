@@ -21,8 +21,8 @@ SAMPLE_DAYS_AGO = 12   # fallback only: the real date comes from get_catalog (sa
 
 
 class Landing(LandingTemplate):
-    """#landing (Persuade): the front door, in the current class. The hero is the strategy wall (Components/StrategyWall:
-    an IT shopping list sorts into Now / Next / Later), then the three layers, practice (gap quiz, Clinic, Client Day),
+    """#landing (Persuade): the front door, in the current class. The hero is the workshop room (Components/Room): a real
+    example three moves in, and the visitor asks the next ones. Then the exercises, the strategy wall (a wish list sorts into Now / Next / Later), then the three layers, practice (gap quiz, Clinic, Client Day),
     order-taker vs lead, the programs (get_catalog), the two classes, the labs (get_labs), three case files, the sample
     certificate with a credential lookup, the Honour Roll (get_honour_roll) and questions. Static copy lives in the
     template in both languages (.en-only / .fr-only, shown by html[data-class])."""
@@ -80,33 +80,36 @@ class Landing(LandingTemplate):
             {"title": t("French business vocabulary", "Vocabulaire d'affaires en français"), "sub": t("What a Québec boardroom says, and what to avoid", "Ce qui se dit dans une salle de conférence québécoise, et quoi éviter"), "href": "#vocab"},
             {"title": t("Template kit", "Trousse de modèles"), "sub": t("Four documents you'll be asked for in the first month", "Quatre documents qu'on vous demandera le premier mois"), "href": "#kit"}]
 
-    # ---- the workshop room: a real first turn, answered by the simulator
+    # ---- the workshop room: an example three moves in, then the visitor's own turns, all answered by the simulator
     def _workshop(self):
-        self.ws = state.t("first", "fr-first")
+        t = state.t
+        self.ws = t("first", "fr-first")
         self.dom_nodes["ws_go"].setAttribute("href", "#workshop/" + self.ws)
-        r = anvil.server.call_s("get_workshop", self.ws)
-        px.set_text(self.dom_nodes["ws_situation"], r["workshop"]["situation"])
-        self.first = r["room"]
-        self._room(self.first)
+        self.moves = [t("complaint", "gel"), t("freeze", "poste"), "demo"]     # two good questions, then one that costs trust
+        self.ahead = [t("before", "avant"), t("walk", "lundi"), t("count", "commande"), t("twice", "signature")]
+        w = anvil.server.call_s("get_workshop", self.ws, self.moves)
+        px.set_text(self.dom_nodes["ws_where"], w["workshop"]["client"])
+        self.asked = 0
+        self._room(w["room"])
 
-    def _room(self, room, asked=""):
+    def _room(self, room):
+        t, n = state.t, self.dom_nodes
         words = "; ".join("%s: %s" % (p["name"], p["words"]) for p in room["people"])
-        self.stage.show(room, state.t("The workshop room. ", "La salle de l'atelier. ") + words)
-        self.people_panel.items = room["people"]
-        px.set_text(self.dom_nodes["clock"], room["left"])
-        desk.fill(self.dom_nodes["ws_latest"], *([desk.said(room["log"][-1], room["people"])] if room["log"] else []))
-        seen, qs = set(), []
-        for q in self.first["qs"]:   # one question per person, three in all
-            if q["to"] not in seen and len(qs) < 3:
-                seen.add(q["to"])
-                qs.append(q)
-        self.turn_panel.items = [{"key": q["id"], "text": q["q"], "sub": "%s · %s min" % (q["name"], q["min"]), "on": q["id"] == asked, "pick": self._turn} for q in qs]
+        self.stage.show(room, t("The workshop room. ", "La salle de l'atelier. ") + words)
+        desk.fill(n["moods"], *[desk.el("li", p["mood"], None, desk.el("b", "", p["name"].split(" ")[0]), desk.el("span", "", p["words"])) for p in room["people"]])
+        desk.fill(n["ws_latest"], desk.said(room["log"][-1], room["people"]))
+        qs = {q["id"]: q for q in room["qs"]}
+        left = [qs[i] for i in self.ahead if i in qs and i not in self.moves][:2] if self.asked < 3 else []
+        px.set_text(n["ws_next"], (t("Your turn. Ask a better one:", "À vous. Posez une meilleure question :") if not self.asked else t("Ask another:", "Une autre question :")) if left
+                    else t("%d minutes left on the clock. Play the whole hour from the start.", "Il reste %d minutes. Jouez l'heure au complet, depuis le début.") % room["left"])
+        self.turn_panel.items = [{"key": q["id"], "text": q["q"], "sub": "%s · %s min" % (q["name"], q["min"]), "off": not q["can"], "pick": self._turn} for q in left]
 
     def _turn(self, qid):
-        r = state.call("play_workshop", self.ws, [qid])
+        r = state.call("play_workshop", self.ws, self.moves + [qid])
         if r:
-            self._room(r["room"], qid)
-            state.refocus(self.turn_panel, qid)
+            self.moves.append(qid)
+            self.asked += 1
+            self._room(r["room"])
 
     def _embed(self, node, vid, title):
         """Swap a video's cover for YouTube's player (privacy-enhanced); nothing loads from YouTube before this click."""

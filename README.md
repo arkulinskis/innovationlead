@@ -31,7 +31,8 @@ the device), interview questions (`#interview`) and the pilot graveyard (`#grave
 What lifetime access adds is set in `lifetime_config.py`; everything is open until the Stripe key exists.
 
 **For everyone (no account needed):**
-- **Landing page** (`#landing`, Persuade): the hero is the **strategy wall** (`Components/StrategyWall`, `PX.wall`):
+- **Landing page** (`#landing`, Persuade): the hero is the **workshop room** (`Components/Room`), an example three moves in where the
+  visitor asks the next questions. Below it, the **strategy wall** (`Components/StrategyWall`, `PX.wall`):
   eight sticky notes from a fictional insurer's IT shopping list sort themselves into Now / Next / Later, two wishes get
   parked ("Agents for everything", "A brand new CRM") and the 3-year value counts up; each note links to its module.
   Then the three layers, practice tools, "order-taker vs lead", the programs, the two classes, labs, case files, a

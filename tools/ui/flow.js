@@ -40,10 +40,10 @@
   try {
     // ---- landing (visitors)
     await page('#landing', () => $('.lp-hero h1') && $$('.px-pcard').length >= 7, 'landing');
-    ok($('.lp-hero a[href="#auth/signup"]'), 'landing: hero with a Start free link');
-    await until(() => $$('.lp-hero .wl-note').length === 8, 'strategy wall hero');
-    await until(() => $('.lp-hero .wl.done'), 'wall finishes sorting', 20000);
-    ok($$('.lp-hero .wl-note.parked').length === 2 && $('.lp-hero .wl-note[href="#module/mod-7r"]'),
+    ok($('.lp-hero a[href="#auth/signup"]'), 'landing: hero with the workshop room and a Start free link');
+    await until(() => $$('.lp-road .wl-note').length === 8, 'strategy wall');
+    await until(() => $('.lp-road .wl.done'), 'wall finishes sorting', 20000);
+    ok($$('.lp-road .wl-note.parked').length === 2 && $('.lp-road .wl-note[href="#module/mod-7r"]'),
        'landing: the strategy wall sorts the IT wish list (2 parked), each note links to its module');
     ok($('.lp-cert-img [data-cert] .holder') && $('.lp-cert-img [data-cert] .holder').textContent === 'Priya Raman', 'landing: the sample certificate is drawn');
     ok($$('.px-pcard').length === 8 && $$('.lp .px-case').length === 3 && $$('#labs .pk-row').length >= 5, 'landing: 8 programs, the labs and 3 case files from the server');

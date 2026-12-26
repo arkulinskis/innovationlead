@@ -46,9 +46,9 @@
     ok($$('.lp-hero .wl-note.parked').length === 2 && $('.lp-hero .wl-note[href="#module/mod-7r"]'),
        'landing: the strategy wall sorts the IT wish list (2 parked), each note links to its module');
     ok($('.lp-cert-img [data-cert] .holder') && $('.lp-cert-img [data-cert] .holder').textContent === 'Priya Raman', 'landing: the sample certificate is drawn');
-    ok($$('.px-pcard').length === 8 && $$('.lp .px-case').length === 3 && $$('.lp .lb-card').length >= 5, 'landing: 8 programs, the labs and 3 case files from the server');
+    ok($$('.px-pcard').length === 8 && $$('.lp .px-case').length === 3 && $$('#labs .pk-row').length >= 5, 'landing: 8 programs, the labs and 3 case files from the server');
     ok($$('.lp-vs.en-only .lp-vs-row').length >= 5 && !vis($('.lp-vs.fr-only')) && $('[data-lk-open]'), 'landing: order-taker vs lead table (English class) and Privacy & Terms link');
-    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#check,#tracks,#labs,#library,#cases', 'header: visitors get Where are my gaps?, Programs, Labs, Library, Cases');
+    ok($$('.ui-nav a').map((a) => a.getAttribute('href')).join(',') === '#check,#tracks,#practice,#library,#cases', 'header: visitors get Find my gaps, Programs, Practice, Library, Cases');
 
     // ---- the French class: a separate catalogue, then back to English
     await page('#fr', () => document.documentElement.dataset.class === 'fr' && $$('.px-pcard').length >= 7, 'French class');
@@ -97,7 +97,7 @@
     ok(/Test/.test($('.hm-top h1').textContent), 'dashboard greets the new member by first name');
     ok($$('.hm-track').length === 8, 'dashboard lists the 8 programs');
     ok($('.hm-next a[href="#module/role-toolkit"]'), 'dashboard suggests the first module');
-    ok($$('.ui-nav a').length === 6 && $$('.anvil-role-hm-week .wd').length === 7, 'members get 6 header links; the week strip has 7 days');
+    ok($$('.ui-nav a').length === 6 && !vis($('.hm-review')) && $$('.hm .pk-row').length >= 4, 'members get 6 header links; no empty review card on day one; the exercises are listed');
     ok(vis($('.hm-noplan')) && !vis($('.hm-plan')), 'dashboard invites a new member to make a plan');
 
     // ---- module: read the briefing, then drill

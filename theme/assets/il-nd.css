@@ -300,3 +300,4 @@
 .lp .lp-vs-row > span:first-child { padding-left: 0; }
 @media (min-width: 721px) { .lp .lp-section { padding: 88px 0; } }
 @media (max-width: 1420px) { html[data-class="fr"] .ui-header .ui-brand .bt small { display: none; } html[data-class="fr"] .ui-nav a { padding: 9px 8px; } }
+.lp .px-pcard .code { display: none; }

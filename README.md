@@ -22,6 +22,14 @@ Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
 
 ## What it does
 
+**Practice desk (`#practice`, both classes, no account needed).** Everything works the same way: answer first, then compare.
+Workshop simulator (`#workshop/<id>`, `server_code/Workshop.py` replays the moves, `Components/Room` draws the people in 3D),
+tenders (`#tender`), value lab (`#value`, sums in `client_code/valuemodel.py`, shared with the server), question deck (`#deck`),
+template kit (`#kit`, Word files made by `kitfile.py`), hype or real (`#hype`), vocabulary (`#vocab`), pitch recorder (`#pitch`, stays on
+the device), interview questions (`#interview`) and the pilot graveyard (`#graveyard`). Words live in `content_en_*`/`content_fr_*`,
+`content_hype.py`, `content_deck.py`, `content_vocab.py` and `content_kit.py`; model answers leave the server only after an answer is handed in.
+What lifetime access adds is set in `lifetime_config.py`; everything is open until the Stripe key exists.
+
 **For everyone (no account needed):**
 - **Landing page** (`#landing`, Persuade): the hero is the **strategy wall** (`Components/StrategyWall`, `PX.wall`):
   eight sticky notes from a fictional insurer's IT shopping list sort themselves into Now / Next / Later, two wishes get

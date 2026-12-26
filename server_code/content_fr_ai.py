@@ -253,7 +253,7 @@ PACK = {
                 "Les sanctions administratives de la loi québécoise peuvent atteindre 10 M$ ou 2 % du chiffre d'affaires mondial, selon le montant le plus élevé; les amendes pénales, 25 M$ ou 4 %.",
                 "En février 2024, le tribunal de résolution civile de la Colombie-Britannique a tenu Air Canada responsable des fausses informations de son chatbot : l'entreprise répond de tout ce que dit son site.",
                 "L'AI Act européen, modifié par l'omnibus numérique, applique ses règles sur les systèmes à haut risque de l'annexe III le 2 décembre 2027 et celles de l'annexe I le 2 août 2028.",
-                "Le Canada n'a pas de loi fédérale sur l'IA en décembre 2026 : la LIAD est morte au feuilleton avec le projet de loi C-27 en janvier 2025. La stratégie nationale de juin 2026 promet de moderniser la loi sur la vie privée.",
+                "Le Canada n'a pas de loi fédérale sur l'IA en décembre 2026 : la LIAD est morte au feuilleton avec le projet de loi C-27 en janvier 2025. La stratégie nationale de juin 2026 promet de moderniser la loi sur la vie privée; le projet de loi C-36, déposé le même mois, en est encore à la deuxième lecture.",
                 "Le NIST AI RMF (quatre fonctions : gouverner, cartographier, mesurer, gérer) structure la gestion des risques; la norme ISO/IEC 42001:2023 définit un système de management de l'IA certifiable.",
             ],
             "example": {

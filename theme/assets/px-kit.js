@@ -33,7 +33,7 @@
     if (style === 'time') return d.toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     var opts = style === 'long' ? { day: 'numeric', month: 'long', year: 'numeric' }
       : style === 'month' ? { month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short', year: 'numeric' };
-    return d.toLocaleDateString(undefined, opts);
+    return d.toLocaleDateString(document.documentElement.dataset.class === 'fr' ? 'fr-CA' : undefined, opts);
   };
   PX.weekday = function (day) { return 'SMTWTFS'[new Date(day + 'T12:00:00').getDay()]; };
   PX.verifyUrl = function (code) { return location.origin + location.pathname + '#verify/' + encodeURIComponent(code); };

@@ -144,7 +144,7 @@ GRAVES = [
      "story": "Iris spotted scratched bottles perfectly all winter. In June the sun came through the west window at four in the afternoon and every bottle was scratched. In July they bought a curtain. By then the plant had gone back to people.",
      "ask": ["How many megapixels does the camera have?", "Can it read labels as well?", "Is the model our own?", "When and where will conditions differ from the test?"], "right": 3,
      "why": "Test through a full cycle: every shift, each season, the worst light. A curtain costs $40 if you think of it in March."},
-    {"id": "g12", "name": "Santa, the gift finder", "client": "a fictional toy shop chain", "lived": "never, it was delivered in January", "module": "role-lifecycle",
+    {"id": "g12", "name": "Santa, the gift finder", "client": "a fictional toy shop chain", "lived": "none, promised for December and delivered in January", "module": "role-lifecycle",
      "story": "The gift finder was charming, tested and ready on 9 January. The shop's systems are frozen from 1 November to 5 January every year. It's on the first page of the IT calendar, which no one on the project had asked to see.",
      "ask": ["Will children like it?", "Which dates can't move, and which ones are closed?", "Can it wrap presents?", "Should we launch in all the shops?"], "right": 1,
      "why": "Ask for the freeze dates in the first meeting and plan backwards from them."},

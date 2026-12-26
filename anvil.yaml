@@ -965,7 +965,6 @@ native_deps:
   head_html: |
     <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
     <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
-    <link rel="stylesheet" href="_/theme/il-nd.css?v=0044d27a74">
     <script defer src="_/theme/il-nd.js?v=5c2fdd7d17"></script>
     <script src="_/theme/legal-kit.js?v=d62cfd2e99"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/innovationlead.json and run seo.py, not here) -->
@@ -1026,11 +1025,12 @@ native_deps:
     <link rel="stylesheet" href="_/theme/icons.css?v=2f48104c97">
     <link rel="stylesheet" href="_/theme/app.css?v=b9b6f20881">
     <script src="_/theme/bd-figs.js?v=85a4cfc542"></script>
-    <script src="_/theme/px-kit.js?v=fb0a93848a"></script>
+    <script src="_/theme/px-kit.js?v=30b1b31bf0"></script>
     <script src="_/theme/px-labs.js?v=6b7871116a"></script>
     <link rel="stylesheet" href="_/theme/il-labs.css?v=3a07813356">
     <link rel="stylesheet" href="_/theme/il-studio.css?v=9e5c106ce9">
-    <script src="_/theme/il-fr.js?v=53790f6984"></script>
+    <link rel="stylesheet" href="_/theme/il-nd.css?v=3718d6da99">
+    <script src="_/theme/il-fr.js?v=95342f44b9"></script>
     <script src="_/theme/app-kit.js?v=fb6868d3be"></script>
     <script src="_/theme/il-lang.js?v=e76f61f4ce"></script>
 package_name: Innovation_Lead

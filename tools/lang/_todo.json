@@ -16,6 +16,10 @@
   "file": "client_code/Pages/Kit/form_template.html"
  },
  {
+  "en": "The course",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
   "en": "Classe en français",
   "file": "client_code/Pages/Landing/form_template.html"
  },
@@ -90,6 +94,14 @@
  {
   "en": "· +%d again",
   "file": "client_code/Components/Drill/__init__.py"
+ },
+ {
+  "en": ",.%df",
+  "file": "client_code/desk.py"
+ },
+ {
+  "en": "effect weak",
+  "file": "client_code/desk.py"
  },
  {
   "en": "Round %d · %s",
@@ -333,6 +345,14 @@
  },
  {
   "en": "Innovation Lead how-to video",
+  "file": "client_code/Pages/Landing/__init__.py"
+ },
+ {
+  "en": "The practice exercises are open to everyone too.",
+  "file": "client_code/Pages/Landing/__init__.py"
+ },
+ {
+  "en": "Lifetime access, $%d once, adds the other workshops and tenders and the full template kit.",
   "file": "client_code/Pages/Landing/__init__.py"
  },
  {
@@ -733,10 +753,6 @@
  },
  {
   "en": "Votre relecture",
-  "file": "client_code/Pages/Workshop/__init__.py"
- },
- {
-  "en": "effect weak",
   "file": "client_code/Pages/Workshop/__init__.py"
  },
  {

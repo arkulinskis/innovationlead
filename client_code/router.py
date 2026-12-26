@@ -50,7 +50,7 @@ PAGES = {
 NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("practice", "Practice", "briefcase"),
        ("study", "Review", "cards")]
 NAV_MORE = [("plan", "Plan", "calendar"), ("library", "Library", "book")]
-GUEST_NAV = [("check", "Where are my gaps?", "target"), ("tracks", "Programs", "columns"), ("practice", "Practice", "briefcase"),
+GUEST_NAV = [("check", "Find my gaps", "target"), ("tracks", "Programs", "columns"), ("practice", "Practice", "briefcase"),
              ("library", "Library", "book"), ("cases", "Cases", "alert")]
 APP_NAME = "Innovation Lead"
 _r: dict = {"after": "", "listening": False}

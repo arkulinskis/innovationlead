@@ -24,7 +24,7 @@ class Graveyard(GraveyardTemplate):
         g = self.g = next(g for g in self.graves if g["id"] == self.at)
         n = self.dom_nodes
         px.set_text(n["name"], g["name"])
-        px.set_text(n["client"], t("At %s. It lived %s.", "Chez %s. Durée de vie : %s.") % (g["client"], g["lived"]))
+        px.set_text(n["client"], t("At %s. Time alive: %s.", "Chez %s. Durée de vie : %s.") % (g["client"], g["lived"]))
         px.set_text(n["story"], g["story"])
         n["proof"].hidden = True
         self._options()

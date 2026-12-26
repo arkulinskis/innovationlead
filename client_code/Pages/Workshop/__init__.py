@@ -78,22 +78,8 @@ class Workshop(WorkshopTemplate):
 
     def _log(self):
         n, log = self.dom_nodes, self.room["log"]
-        names = {p["id"]: p["name"] for p in self.room["people"]}
-
-        def entry(e):
-            kids = []
-            if e["kind"] == "ask":
-                kids += [desk.el("p", "you", e["q"]), desk.el("p", "they", None, desk.el("b", "", names[e["who"]] + " "), desk.el("span", "", e["text"]))]
-            else:
-                kids.append(desk.el("p", "they", e["text"]))
-            for k in ("note", "after"):
-                if e.get(k):
-                    kids.append(desk.el("p", "effect " + (e.get("tone") or "") if k == "note" else "effect weak", e[k]))
-            if e.get("event"):
-                kids.append(desk.el("p", "event", e["event"]))
-            return desk.el("div", "pk-say", None, *kids)
-        desk.fill(n["latest"], *([entry(log[-1])] if log else []))
-        desk.fill(n["before"], *[entry(e) for e in reversed(log[:-1])])
+        desk.fill(n["latest"], *([desk.said(log[-1], self.room["people"])] if log else []))
+        desk.fill(n["before"], *[desk.said(e, self.room["people"]) for e in reversed(log[:-1])])
         n["before_box"].hidden = len(log) < 2
 
     def _only(self, pid):
@@ -197,8 +183,8 @@ class Workshop(WorkshopTemplate):
                     else t("You left with every fact", "Vous repartez avec tous les faits"))
         out = []
         for f in missed:
-            out.append(desk.el("li", "", None, desk.el("b", "", f["note"]), desk.el("p", "", f["why"]), desk.el("p", "muted", "%s %s: \u201c%s\u201d" % (f["how"], f["to"], f["q"]) if state.lang() == "en"
-                               else "%s %s : « %s »" % (f["how"], f["to"], f["q"])), desk.el("p", "tip", f["tip"])))
+            out.append(desk.el("li", "", None, desk.el("b", "", f["note"]), desk.el("p", "", f["why"]), desk.el("p", "muted", "%s To %s: \u201c%s\u201d" % (f["how"], f["to"], f["q"]) if state.lang() == "en"
+                               else "%s À %s : « %s »" % (f["how"], f["to"], f["q"])), desk.el("p", "tip", f["tip"])))
         for w in d["debrief"]["weak"]:
             out.append(desk.el("li", "weak", None, desk.el("b", "", t("You asked: %s", "Vous avez demandé : %s") % w["q"]), desk.el("p", "tip", w["why"])))
         desk.fill(n["missed"], *out)

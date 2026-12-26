@@ -27,7 +27,7 @@
             <div><dt>Modules</dt><dd anvil:dom-node="n_modules">32</dd></div>
             <div><dt>Hours of Essentials</dt><dd anvil:dom-node="n_hours">5.3</dd></div>
             <div><dt>Case files</dt><dd anvil:dom-node="n_cases">24</dd></div>
-            <div><dt>Price</dt><dd>$0</dd></div>
+            <div><dt>The course</dt><dd>$0</dd></div>
           </dl>
         </div>
       </section>
@@ -68,32 +68,31 @@
         </div>
       </section>
 
-      <section class="lp-section lp-practice" id="practice">
+      <section class="lp-section lp-room" id="practice">
         <div class="ui-wrap">
-          <h2 class="lp-h"><span class="en-only">Rehearse the job before the first client meeting</span><span class="fr-only">Répétez le métier avant la première rencontre client</span></h2>
-          <div class="lp-pr-grid">
-            <a class="lp-pr" href="#check">
-              <i class="ic ic-target"></i>
-              <b><span class="en-only">Where are my gaps?</span><span class="fr-only">Où sont mes lacunes?</span></b>
-              <span class="en-only">Five real calls, one per area of the job, in three minutes and with no account. You get a gap map that says which programs to take and which to skip.</span>
-              <span class="fr-only">Cinq vraies décisions, une par volet du métier, en trois minutes et sans compte. Vous obtenez une carte des lacunes : quels programmes suivre et lesquels sauter.</span>
-              <span class="go"><span class="en-only">Take the quiz</span><span class="fr-only">Faire le questionnaire</span> <i class="ic ic-arrow"></i></span>
-            </a>
-            <a class="lp-pr" href="#studio">
-              <i class="ic ic-pen"></i>
-              <b><span class="en-only">The Clinic</span><span class="fr-only">La Clinique</span></b>
-              <span class="en-only">Write a business case, an RFP response outline, an executive one-pager or a workshop agenda, and get sourced margin notes in a second. Nothing leaves your browser.</span>
-              <span class="fr-only">Rédigez une analyse de rentabilité, un plan de réponse à un appel d&rsquo;offres, une page de synthèse pour la direction ou l&rsquo;ordre du jour d&rsquo;un atelier, et recevez des annotations sourcées en une seconde. Rien ne quitte votre navigateur.</span>
-              <span class="go"><span class="en-only">Open the Clinic</span><span class="fr-only">Ouvrir la Clinique</span> <i class="ic ic-arrow"></i></span>
-            </a>
-            <a class="lp-pr" href="#loop">
-              <i class="ic ic-briefcase"></i>
-              <b><span class="en-only">Client Day</span><span class="fr-only">Journée client</span></b>
-              <span class="en-only">One engagement in seven timed rounds: the RFP lands, bid or no bid, the discovery workshop, the CFO&rsquo;s payback question, the CTO&rsquo;s objection, the PoC scope and the steering committee. Or rehearse the interview.</span>
-              <span class="fr-only">Un mandat en sept rondes chronométrées : l&rsquo;appel d&rsquo;offres arrive, y aller ou non, l&rsquo;atelier de découverte, la question du VP Finances, l&rsquo;objection du CTO, la portée de la preuve de concept et le comité directeur. Ou répétez l&rsquo;entrevue.</span>
-              <span class="go"><span class="en-only">Plan your day</span><span class="fr-only">Planifier la journée</span> <i class="ic ic-arrow"></i></span>
-            </a>
+          <h2 class="lp-h"><span class="en-only">Sit in the room before the client does</span><span class="fr-only">Entrez dans la salle avant le client</span></h2>
+          <p class="lp-sub en-only">One hour, five people, and a brief that names a product instead of a problem. Ask a question below and watch who leans in.</p>
+          <p class="lp-sub fr-only">Une heure, cinq personnes, et une demande qui nomme un produit plutôt qu&rsquo;un problème. Posez une question ci-dessous et regardez qui se penche vers vous.</p>
+        </div>
+        <div class="pk-stage"><anvil-component type="Innovation_Lead.Components.Room" name="stage"></anvil-component>
+          <p class="pk-clock"><b anvil:dom-node="clock"></b> <span>minutes left</span></p></div>
+        <div class="ui-wrap pk-ws-grid">
+          <div class="main">
+            <p><b><span class="en-only">Example.</span><span class="fr-only">Exemple.</span></b> <span anvil:dom-node="ws_situation"></span></p>
+            <div class="pk-latest" role="status" anvil:dom-node="ws_latest"></div>
+            <div class="lp-room-ask"><anvil-component type="RepeatingPanel" name="turn_panel" prop:item_template="Innovation_Lead.Items.PkOption" prop:role='["pk-opts"]'></anvil-component></div>
+            <a class="ui-btn primary lg" anvil:dom-node="ws_go"><span class="en-only">Play the whole hour</span><span class="fr-only">Jouer l&rsquo;heure au complet</span> <i class="ic ic-arrow"></i></a>
           </div>
+          <aside><h3>In the room</h3><anvil-component type="RepeatingPanel" name="people_panel" prop:item_template="Innovation_Lead.Items.PkPerson" prop:role='["pk-people"]'></anvil-component></aside>
+        </div>
+      </section>
+
+      <section class="lp-section" id="exercises">
+        <div class="ui-wrap">
+          <h2 class="lp-h"><span class="en-only">Answer first, then compare</span><span class="fr-only">Répondez d&rsquo;abord, comparez ensuite</span></h2>
+          <p class="lp-sub en-only">That&rsquo;s how every exercise works. No account needed to try them.</p>
+          <p class="lp-sub fr-only">Tous les exercices fonctionnent ainsi. Aucun compte requis pour les essayer.</p>
+          <div class="lp-two-lists"><anvil-component type="RepeatingPanel" name="ex_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component><anvil-component type="RepeatingPanel" name="ex2_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component></div>
         </div>
       </section>
 
@@ -188,7 +187,7 @@
           <h2 class="lp-h"><span class="en-only">Labs you can play with right now</span><span class="fr-only">Des labos à essayer tout de suite</span></h2>
           <p class="lp-sub en-only">No account, nothing to install. Move the sliders on a payback model, decompose an RFP, triage AI use cases, score a client&rsquo;s data readiness, pick one of the 7 Rs per application and map the stakeholders.</p>
           <p class="lp-sub fr-only">Sans compte, rien à installer. Bougez les curseurs d&rsquo;un modèle de récupération, décortiquez un appel d&rsquo;offres, triez des cas d&rsquo;usage en IA, évaluez la maturité des données d&rsquo;un client, choisissez un des 7 R par application et cartographiez les parties prenantes.</p>
-          <anvil-component type="RepeatingPanel" name="labs_panel" prop:item_template="Innovation_Lead.Items.LabCard" prop:role='["lb-grid"]'></anvil-component>
+          <anvil-component type="RepeatingPanel" name="labs_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows", "pk-cols"]'></anvil-component>
         </div>
       </section>
 
@@ -222,18 +221,17 @@
         </div>
       </section>
 
-      <section class="lp-section" id="honour">
+      <section class="lp-section" id="honour" anvil:name="honour_part">
         <div class="ui-wrap">
           <h2 class="lp-h">Recently certified</h2>
           <anvil-component type="RepeatingPanel" name="honour_panel" prop:item_template="Innovation_Lead.Items.HonourCard" prop:role='["lp-honour"]'></anvil-component>
-          <p class="muted" anvil:name="no_honour">The first graduates will appear here.</p>
         </div>
       </section>
 
       <section class="lp-section alt" id="faq">
         <div class="ui-wrap ui-narrow en-only">
           <h2 class="lp-h">Questions</h2>
-          <details class="lp-faq"><summary>Is it really free?</summary><p>Yes. Every program, lab, drill, exam and certificate is free for now. There are no ads and we don&rsquo;t sell your data. If we ever add paid extras, what you&rsquo;ve earned stays yours.</p></details>
+          <details class="lp-faq"><summary>Is it really free?</summary><p>Yes. Every program, lab, drill, exam and certificate is free. There are no ads and we don&rsquo;t sell your data. <span anvil:dom-node="price_en"></span></p></details>
           <details class="lp-faq"><summary>Who is it for?</summary><p>Anyone moving into a strategy and innovation lead, pre-sales, solution architect, engagement lead or forward-deployed engineer role at a services firm that sells AI, data and software work to enterprises and the public sector. Engineers who need the business side, consultants who need the tech breadth, and salespeople who need both.</p></details>
           <details class="lp-faq"><summary>What is a forward-deployed engineer, and is this the same job?</summary><p>A forward-deployed engineer works inside the client&rsquo;s organisation to make a product or model work on their real problem. A strategy and innovation lead at a services firm does much of the same: shapes the engagement before it is sold, then stays close enough to delivery to keep it honest. Module 1 compares the roles side by side.</p></details>
           <details class="lp-faq"><summary>I start in a month. What do I do first?</summary><p>Take the gap quiz (three minutes), then build a 30-day plan: Essentials of every module in the first week, then depth and exams for the three programs where your gaps are.</p></details>
@@ -243,7 +241,7 @@
         </div>
         <div class="ui-wrap ui-narrow fr-only">
           <h2 class="lp-h">Questions</h2>
-          <details class="lp-faq"><summary>Est-ce vraiment gratuit?</summary><p>Oui. Chaque programme, labo, exercice, examen et certificat est gratuit pour l&rsquo;instant. Aucune publicité et nous ne vendons pas vos données. Si nous ajoutons un jour des extras payants, ce que vous avez obtenu reste à vous.</p></details>
+          <details class="lp-faq"><summary>Est-ce vraiment gratuit?</summary><p>Oui. Chaque programme, labo, exercice, examen et certificat est gratuit. Aucune publicité et nous ne vendons pas vos données. <span anvil:dom-node="price_fr"></span></p></details>
           <details class="lp-faq"><summary>À qui s&rsquo;adresse la formation?</summary><p>À toute personne qui devient lead stratégie et innovation, conseiller avant-vente, architecte de solutions, responsable de mandat ou ingénieur déployé chez le client, dans une firme de services qui vend de l&rsquo;IA, des données et du logiciel aux grandes organisations et au secteur public.</p></details>
           <details class="lp-faq"><summary>Je commence dans un mois. Par quoi commencer?</summary><p>Faites le questionnaire sur vos lacunes (trois minutes), puis bâtissez un plan de 30 jours : l&rsquo;Essentiel de chaque module la première semaine, puis la profondeur et les examens pour les trois programmes où sont vos lacunes.</p></details>
           <details class="lp-faq"><summary>Pourquoi deux classes plutôt qu&rsquo;une traduction?</summary><p>Parce que les clients sont différents. La classe en français est écrite pour le Québec : les marchés publics sur le SEAO, la Loi 25, la Charte de la langue française, des études de cas d&rsquo;ici et le vocabulaire des conseils d&rsquo;administration québécois. La progression et les certificats sont distincts : vous pouvez suivre les deux.</p></details>

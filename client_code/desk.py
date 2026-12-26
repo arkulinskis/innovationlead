@@ -112,3 +112,19 @@ def months(v):
 
 def download(name, text):
     window.ILND.saveText(name, text)
+
+
+def said(e, people):
+    """One move of a workshop in words: what was asked, what they said, what it did to the room."""
+    names = {p["id"]: p["name"] for p in people}
+    kids = []
+    if e["kind"] == "ask":
+        kids += [el("p", "you", e["q"]), el("p", "they", None, el("b", "", names[e["who"]] + " "), el("span", "", e["text"]))]
+    else:
+        kids.append(el("p", "they", e["text"]))
+    for k in ("note", "after"):
+        if e.get(k):
+            kids.append(el("p", "effect " + (e.get("tone") or "") if k == "note" else "effect weak", e[k]))
+    if e.get("event"):
+        kids.append(el("p", "event", e["event"]))
+    return el("div", "pk-say", None, *kids)

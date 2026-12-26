@@ -219,8 +219,8 @@ CASES = [
         ],
         "lesson": "Un robot conversationnel parle au nom de l'entreprise. Ancrez ses réponses dans les politiques officielles, testez les sujets à risque (prix, remboursements, droits), journalisez les échanges et prévoyez un recours humain avant la mise en production.",
         "modules": ["fr-ai-risk", "fr-ai-agents"],
-        "sources": [("Bristows : AI chatbot flies solo, analyse de Moffatt v Air Canada (2024)", "https://inquisitiveminds.bristows.com/post/102j3zc/ai-chatbot-flies-solo-and-air-"),
-                    ("Osler : analyse de Moffatt v. Air Canada, 2024 BCCRT 149 (2024)", "https://www.osler.com/?p=40261")],
+        "sources": [("CBC News : la décision Moffatt c. Air Canada (février 2024, en anglais)", "https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416"),
+                    ("McCarthy Tétrault : Moffatt v. Air Canada, 2024 BCCRT 149 (2024, en anglais)", "https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot")],
     },
     {
         "id": "fr-loi25", "company": "Commission d'accès à l'information", "year": "2026", "role": "Loi 25",

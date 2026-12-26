@@ -637,6 +637,63 @@ db_schema:
     indexes: []
     server: full
     title: Module progress
+  practice_runs:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: kind
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: ref
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: lang
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: data
+      type: simpleObject
+    - admin_ui:
+        order: 5
+        width: 200
+      name: score
+      type: number
+    - admin_ui:
+        order: 6
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 7
+        width: 200
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 8
+        width: 200
+      name: finished
+      type: datetime
+    - admin_ui:
+        order: 9
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Practice runs
   studio_docs:
     client: none
     columns:
@@ -899,13 +956,16 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: "Free course for strategy and innovation leads, pre-sales and forward-deployed engineers: RFPs, business cases, AI hype vs impact, data, executives."
-  logo_img: "asset:icon-512.png"
-  title: "Innovation Lead: free strategy and pre-sales training"
+  description: 'Free course for strategy and innovation leads, pre-sales and forward-deployed engineers: RFPs, business cases,
+    AI hype vs impact, data, executives.'
+  logo_img: asset:icon-512.png
+  title: 'Innovation Lead: free strategy and pre-sales training'
 name: Innovation Lead
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=b0188e9b45"></script>
+    <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
+    <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
+    <script src="_/theme/legal-kit.js?v=d62cfd2e99"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/innovationlead.json and run seo.py, not here) -->
     <link rel="canonical" href="https://innovation.yourupskill.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -962,7 +1022,7 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="5sptmcr" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=2f48104c97">
-    <link rel="stylesheet" href="_/theme/app.css?v=d33277e6cf">
+    <link rel="stylesheet" href="_/theme/app.css?v=b9b6f20881">
     <script src="_/theme/bd-figs.js?v=85a4cfc542"></script>
     <script src="_/theme/px-kit.js?v=fb0a93848a"></script>
     <script src="_/theme/px-labs.js?v=6b7871116a"></script>

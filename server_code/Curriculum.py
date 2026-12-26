@@ -161,10 +161,15 @@ def item_public(item_id):
 
 
 def challenge_public(ch):
+    """What the page may show before an answer is handed in: never the model answer or the rubric (see reveal())."""
     lang = lang_of(ch.get("module") or ch.get("capstone_of") or "")
     return {"id": ch["id"], "title": ch["title"], "fig": ch.get("fig") or "director", "situation": ch["situation"],
-            "ask": ch["ask"], "model": ch["model"], "rubric": list(ch["rubric"]), "module": ch.get("module"),
+            "ask": ch["ask"], "criteria": len(ch["rubric"]), "module": ch.get("module"),
             "capstone_of": ch.get("capstone_of"), "lang": lang}
+
+
+def reveal(ch):
+    return {"model": ch["model"], "rubric": list(ch["rubric"])}
 
 
 def case_brief(c):

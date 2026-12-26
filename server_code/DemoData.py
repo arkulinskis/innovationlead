@@ -24,7 +24,7 @@ DEMO_USERS = [
 FELLOW_CODE = "ILC-CIL-2026-D9RV3C"   # Tomás holds The Role and the Firm + 4 other certificates
 
 # Tables that hold demo rows (each has an is_demo column). Children before parents.
-DEMO_TABLES = ["checks", "loops", "studio_docs", "bookmarks", "lab_runs", "credentials", "exams", "attempts", "module_progress", "card_state"]
+DEMO_TABLES = ["checks", "loops", "studio_docs", "bookmarks", "lab_runs", "practice_runs", "credentials", "exams", "attempts", "module_progress", "card_state"]
 
 
 def state():

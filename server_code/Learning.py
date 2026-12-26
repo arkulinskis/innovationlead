@@ -145,7 +145,7 @@ def _honour(limit):
         if r["revoked"] or u is None or not u["honour_roll"] or u.get_id() in seen:
             continue
         seen.add(u.get_id())  # one line per person: their latest credential
-        out.append({"name": r["holder"], "title": u["job_title"] or "", "credential": K.credential_name(r["track"]),
+        out.append({"name": r["holder"] if u["display_name"] else C.NAMELESS, "title": u["job_title"] or "", "credential": K.credential_name(r["track"]),
                     "track": r["track"], "code": r["code"], "issued": C.iso(r["issued"]), "demo": bool(r["is_demo"])})
         if len(out) >= limit:
             break
@@ -268,6 +268,18 @@ def score_points(points, n):
         points = []
     clean = [bool(points[i]) if i < len(points) else False for i in range(n)]
     return clean, int(round(100.0 * sum(clean) / n)) if n else 0
+
+
+@anvil.server.callable(require_user=True)
+def reveal_challenge(challenge_id, answer):
+    """The model answer and the rubric, once the learner has written a decision."""
+    C.require_user()
+    ch = K.CHALLENGES.get(challenge_id)
+    if ch is None or not ch.get("module"):
+        return C.fail("That challenge doesn't exist.")
+    if len(C.text(answer, 6000, multiline=True)) < 40:
+        return C.fail("Write your decision first: at least a few sentences (40 characters).")
+    return C.ok(**K.reveal(ch))
 
 
 @anvil.server.callable(require_user=True)

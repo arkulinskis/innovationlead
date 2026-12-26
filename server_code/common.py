@@ -72,10 +72,14 @@ def require_admin():
     return u
 
 
+NAMELESS = "Innovation Lead member"
+
+
 def name_of(user):
+    """The name the person typed (or Google gave us). Never a guess from their email address: others may see it."""
     if user is None:
         return "Someone"
-    return user["display_name"] or (user["email"] or "Someone").split("@")[0].capitalize()
+    return user["display_name"] or NAMELESS
 
 
 def live_user(user):

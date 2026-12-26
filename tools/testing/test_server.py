@@ -19,7 +19,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 _tmp = pathlib.Path(tempfile.mkdtemp())
 shutil.copytree(PROJECT / "server_code", _tmp / "app")
-shutil.copy(PROJECT / "client_code" / "redpen.py", _tmp / "app" / "redpen.py")  # a client module the server imports (one package in Anvil)
+shutil.copy(PROJECT / "client_code" / "redpen.py", _tmp / "app" / "redpen.py")
+shutil.copy(PROJECT / "client_code" / "valuemodel.py", _tmp / "app" / "valuemodel.py")  # a client module the server imports (one package in Anvil)
 (_tmp / "app" / "__init__.py").write_text("")
 os.environ["ANVIL_APP_YAML"] = str(PROJECT / "anvil.yaml")  # the mock's tables follow the app's own schema
 sys.path[:0] = [str(HERE / "mock"), str(_tmp)]
@@ -81,7 +82,7 @@ me = call("get_me")
 assert me["name"] == "Ana" and me["is_admin"] is False
 assert ana["last_seen"] is not None
 as_user(bob)
-assert call("get_me")["name"] == "Bob", "a name comes from the email when none is set"
+assert call("get_me")["name"] == "", "a name is never made up from the email address"
 bad(call("update_profile", " x "))
 assert ok(call("update_profile", "  Bob   Stone "))["me"]["name"] == "Bob Stone"
 
@@ -397,7 +398,12 @@ bad(call("mark_read", "nope"))
 assert ok(call("mark_read", "role-toolkit", today))["first"] is True
 assert ok(call("mark_read", "role-toolkit", today))["first"] is False
 ch = ok(call("get_challenge", "ch-role-toolkit"))
-assert ch["challenge"]["rubric"] and ch["best"] == 0 and ch["module"]["id"] == "role-toolkit"
+assert ch["challenge"]["criteria"] >= 4 and "rubric" not in ch["challenge"] and "model" not in ch["challenge"], "no answers before an answer"
+bad(call("reveal_challenge", "ch-role-toolkit", "short"))
+bad(call("reveal_challenge", "cap-role", "x" * 60))
+rv = ok(call("reveal_challenge", "ch-role-toolkit", "A first real answer of more than forty characters."))
+assert rv["model"] and len(rv["rubric"]) == ch["challenge"]["criteria"]
+assert ch["best"] == 0 and ch["module"]["id"] == "role-toolkit"
 bad(call("get_challenge", "cap-role"), "capstones are only in exams")
 bad(call("submit_challenge", "ch-role-toolkit", "too short", [True]))
 low = ok(call("submit_challenge", "ch-role-toolkit", "I would delegate the pricing test and slow down the acquisition.", [True, False, False, False, False], today))
@@ -430,7 +436,7 @@ for mid in K.TRACK_BY_ID["role"]["modules"]:
     for item in K.module_items(mid):
         ok(call("rate_item", item, True, today))
 ex = ok(call("get_exam", "role"))
-assert ex["state"] == "ready" and len(ex["items"]) == K.EXAM_ITEMS and ex["capstone"]["rubric"]
+assert ex["state"] == "ready" and len(ex["items"]) == K.EXAM_ITEMS and ex["capstone"]["criteria"] and "model" not in ex["capstone"] and not ex["needs_name"]
 assert ok(call("get_exam", "role"))["exam_id"] == ex["exam_id"], "an open exam is reused"
 ratings = {i["id"]: True for i in ex["items"]}
 as_user(bob)
@@ -638,9 +644,139 @@ if "legal_server" in M:
     ok(call("legal_accept", st["version"], "signup"))
     assert ana["legal_source"] == "signup" and call("legal_state")["accepted_version"] == st["version"]
 
+# ---------------------------------------------------------------------------------- the practice desk
+Wk, Pr = M["Workshop"], M["Practice"]
+LONG = "A considered answer that is long enough to count as a real one, with a number and a name."
+
+
+def solve(w, tries=4000):
+    """The best score a careful player can reach (random play with a preference for good questions)."""
+    import random as rnd
+    rnd.seed(7)
+    top = (0, [])
+    for _ in range(tries):
+        room, moves = Wk.Room(w), []
+        while True:
+            good = [q["id"] for q in w["qs"] if q["kind"] == "good" and room.can(q["id"])]
+            extra = [m for m in Wk.MOVES if room.can(m)]
+            if room.event:
+                m = "objection"
+            elif good and (rnd.random() < .8 or not extra):
+                m = rnd.choice(good)
+            elif extra:
+                m = rnd.choice(extra)
+            else:
+                break
+            if not room.do(m):
+                break
+            moves.append(m)
+        room.do("close")
+        top = max(top, (room.score(5)[0], moves + ["close"]))
+    return top
+
+
+secrets = lambda text, *words: [x for x in words if '"%s"' % x in text]
+as_user(None)
+for lang in ("en", "fr"):
+    home = call("get_practice", lang, today)
+    assert len(home["workshops"]) == len(home["tenders"]) == 3 and len(home["interviews"]) == 10 and home["graves"] == 12 and not home["signed_in"]
+    assert not any(x["locked"] for x in home["workshops"]), "nothing is locked while payments are off"
+    for w in Wk.WORKSHOPS[lang]:
+        r = ok(call("get_workshop", w["id"], []))
+        text = json.dumps(r)
+        assert not secrets(text, "kind", "need", "why", "model", "rubric", "guarded", "facts") and len(r["room"]["people"]) == 5, w["id"]
+        score, moves = solve(w)
+        assert score >= 80, ("a careful player can reach the top tier", w["id"], score)
+        bad(call("debrief_workshop", w["id"], moves[:-1], LONG), "still open")
+        bad(call("debrief_workshop", w["id"], moves, "short"), "no read-back")
+        d = ok(call("debrief_workshop", w["id"], moves, LONG))
+        assert len(d["debrief"]["facts"]) == 7 and d["model"] and len(d["rubric"]) == 5
+        worst = Wk.replay(w, [q["id"] for q in w["qs"] if q["kind"] != "good"] + ["close"])
+        assert worst.score()[0] < 40, (w["id"], "a pitch loses the room", worst.score())
+    for x in Pr.TENDERS[lang]:
+        r = ok(call("get_tender", x["id"]))
+        assert len(r["tender"]["clauses"][0]) == 2 and not secrets(json.dumps(r), "model", "rubric", "decision", "chance", "questions")
+        work = {"clauses": {c[0]: c[2] for c in x["clauses"]}, "scores": {s[0]: s[1] for s in x["scores"]}, "chance": 30, "decision": x["decision"], "text": LONG}
+        bad(call("reveal_tender", x["id"], dict(work, text="no")))
+        bad(call("reveal_tender", x["id"], dict(work, clauses={})))
+        bad(call("reveal_tender", x["id"], "junk"))
+        assert sum(ok(call("reveal_tender", x["id"], work))["parts"].values()) == 80
+    for x in Pr.PACKS[lang].VALUE_CASES:
+        assert not secrets(json.dumps(ok(call("get_value", x["id"]))), "pick", "why", "cfo", "model")
+        picks = {i["key"]: i["pick"] for i in x["inputs"]}
+        assert len(ok(call("ask_value", x["id"], picks))["questions"]) == 2
+        bad(call("ask_value", x["id"], {"volume": "many"}))
+        bad(call("reveal_value", x["id"], picks, ["short", LONG]))
+        assert ok(call("reveal_value", x["id"], picks, [LONG, LONG]))["points"] == 70
+    for x in Pr.PACKS[lang].INTERVIEWS:
+        assert not secrets(json.dumps(ok(call("get_interview", x["id"]))), "model", "rubric", "trap")
+    bad(call("reveal_interview", x["id"], "short"))
+    assert ok(call("reveal_interview", x["id"], LONG))["rubric"]
+    gs = call("get_graves", lang, today)["graves"]
+    assert len(gs) == 12 and sum(g["month"] for g in gs) == 1 and "right" not in gs[0]
+    for n in range(3):
+        h = call("get_hype", lang, n)
+        assert len(h["cards"]) == 10 and "verdict" not in h["cards"][0]
+    kit = call("get_kit", lang)["templates"]
+    assert [t["free"] for t in kit] == [True, False, False, False]
+    f = anvil.server.CALLABLES["get_kit_file"][0]
+    for t in kit:
+        filled = {k: "Zoë & <co>" for k, _l, _e in t["fields"]}
+        doc = f(lang, t["id"], filled, "docx")["file"].get_bytes()
+        import io, zipfile, xml.dom.minidom
+        z = zipfile.ZipFile(io.BytesIO(doc))
+        for part in z.namelist():
+            xml.dom.minidom.parseString(z.read(part))
+        assert "Zoë &amp; &lt;co&gt;" in z.read("word/document.xml").decode("utf8")
+        md = f(lang, t["id"], {}, "md")["file"].get_bytes().decode("utf8")
+        assert "{" not in md and "[" in md
+bad(call("get_workshop", "nope"))
+bad(call("answer_grave", "g01", 9))
+bad(call("answer_grave", "g01", True))
+bad(call("answer_hype", "rag", "maybe"))
+assert ok(call("answer_hype", "rag", "hype", "fr"))["right"]
+assert len(call("get_deck")["cards"]) == 84 and call("get_vocab")["marks"] is None
+days = [Pr.week_set(dt.date(2026, 12, 21) + dt.timedelta(days=n)) for n in range(28)]
+assert len(set(days[:7])) == 1 and days[7] != days[6] and days[21] == days[0], "one set a week, from Monday, and they return"
+as_user(ana)
+w = Wk.WORKSHOPS["en"][0]
+xp0 = ana["xp"]
+sv = ok(call("save_workshop", w["id"], solve(w)[1], LONG, [True] * 5, today))
+assert sv["first"] and sv["xp_gained"] == 20 and ana["xp"] == xp0 + 20
+assert ok(call("save_workshop", w["id"], solve(w)[1], LONG, [], today))["xp_gained"] == 2
+assert ok(call("get_workshop", w["id"]))["best"] == sv["score"]
+ok(call("save_interview", "discovery", LONG, [True] * 5, today))
+assert ok(call("answer_grave", "g01", 0, today))["xp_gained"] == 5 and ok(call("answer_grave", "g01", 1, today))["xp_gained"] == 0, "the first answer is the one kept"
+cards = [c["id"] for c in call("get_hype", "en", 0)["cards"]]
+bad(call("save_hype", 0, {}, "en"))
+ok(call("save_hype", 0, {c: "hype" for c in cards}, "en", today))
+ok(call("save_marks", "vocab", ["traps-1", "traps-1", "nope", 5]))
+assert call("get_vocab")["marks"] == ["traps-1"] and call("get_deck")["marks"] is None
+ok(call("save_marks", "vocab", []))
+bad(call("save_marks", "other", []))
+log = call("get_practice_log", "en")
+assert log["total"] == 5 and all(r["title"] or r["kind"] == "hype" for r in log["runs"])
+as_user(bob)
+assert call("get_practice_log", "en")["total"] == 0, "nobody sees someone else's runs"
+# with payments on: the first of each stays free, the rest needs lifetime access, earlier accounts keep it all
+_un = M["Lifetime"].unlocked
+M["Lifetime"].unlocked = lambda *a, **k: False
+as_user(None)
+home = call("get_practice", "fr", today)
+assert [x["locked"] for x in home["workshops"]] == [False, True, True] == [x["locked"] for x in home["tenders"]]
+assert not any(x["locked"] for x in home["interviews"] + home["values"])
+ok(call("get_workshop", "fr-first"))
+for name, args in (("get_workshop", ("fr-plant",)), ("play_workshop", ("fr-plant", [])), ("debrief_workshop", ("fr-plant", ["close"], LONG)), ("get_tender", ("utility",)), ("get_kit_file", ("en", "case", {}))):
+    assert bad(call(name, *args)).get("locked"), name
+kit = call("get_kit", "en")["templates"]
+assert [t["locked"] for t in kit] == [False, True, True, True] and len(kit[1]["blocks"]) < 4, "a locked template shows its first section only"
+M["Lifetime"].unlocked = _un
+
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
-PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
+PUBLIC = {"get_practice", "get_workshop", "play_workshop", "debrief_workshop", "get_tender", "reveal_tender", "get_interview", "reveal_interview", "get_graves", "answer_grave",
+          "get_hype", "answer_hype", "get_value", "ask_value", "reveal_value", "get_deck", "get_vocab", "get_kit", "get_kit_file",
+          "log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_catalog", "get_track", "get_module", "get_cases",
           "get_case", "get_honour_roll", "get_credential", "get_library", "get_labs", "get_lab",
           "get_check", "reveal_check", "save_check", "get_check_result", "get_studio_briefs",
           "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm"}

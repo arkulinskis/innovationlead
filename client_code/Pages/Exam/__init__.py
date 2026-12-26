@@ -53,6 +53,7 @@ class Exam(ExamTemplate):
         px.set_text(n["r3n"], "%d\u2032" % d["retake_minutes"])
         px.set_text(n["r3"], "If you don't pass, you can sit it again after %d minutes." % d["retake_minutes"])
         n["not_now"].setAttribute("href", "#tracks/" + d["track"]["id"])
+        self.name_part.visible = bool(d.get("needs_name"))
         self._show("intro_part", *(["hist_part"] if d["history"] else []))
 
     def _honour(self, event):
@@ -60,6 +61,14 @@ class Exam(ExamTemplate):
 
     @handle("begin_button", "click")
     def begin_button_click(self, **event_args):
+        if self.d.get("needs_name"):
+            name = (self.name_box.text or "").strip()
+            r = state.call("update_profile", name)
+            if not r:
+                self.name_box.focus()
+                return
+            state.set_me(r["me"])
+            self.d["needs_name"] = False
         self._head("Part I of II: recall")
         self._show("part1")
         anvil.js.window.scrollTo(0, 0)
@@ -79,6 +88,8 @@ class Exam(ExamTemplate):
         self.write_part.visible, self.mark_part.visible = True, False
         self._show("part2")
         anvil.js.window.scrollTo(0, 0)
+        if self.d.get("handed_in"):   # the page was reloaded after handing in: that answer stands
+            self._hand_in()
 
     @handle("write_button", "click")
     def write_button_click(self, **event_args):
@@ -86,7 +97,14 @@ class Exam(ExamTemplate):
         if len(self.answer) < 80:
             state.toast("Write at least a short paragraph (80 characters).", "error")
             return
-        c, n = self.d["capstone"], self.dom_nodes
+        self._hand_in()
+
+    def _hand_in(self):
+        """The answer is kept by the server, then the model answer and the rubric arrive."""
+        c, n = state.call("reveal_capstone", self.d["exam_id"], self.answer), self.dom_nodes
+        if not c:
+            return
+        self.answer = c["answer"]
         px.set_text(n["mine"], self.answer)
         px.set_text(n["model"], c["model"])
         self.rubric.items = c["rubric"]

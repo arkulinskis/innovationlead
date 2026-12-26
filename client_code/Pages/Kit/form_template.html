@@ -1,0 +1,24 @@
+<anvil-form layout="Innovation_Lead.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pk pk-kit">
+      <a class="pk-back" href="#practice"><i class="ic ic-back"></i>Practice</a>
+      <header class="pk-top"><h1>Template kit</h1><p>Four documents that get asked for in the first month. Fill in the blanks and the page writes itself. The French versions were written in French.</p></header>
+      <div class="pk-tools"><anvil-component type="RepeatingPanel" name="pick_panel" prop:item_template="Innovation_Lead.Items.PkOption" prop:role='["pk-chips", "big"]'></anvil-component><anvil-component type="RepeatingPanel" name="lang_panel" prop:item_template="Innovation_Lead.Items.PkOption" prop:role='["pk-chips"]'></anvil-component></div>
+      <div class="pk-kit-grid">
+        <div>
+          <p class="pk-lead" data-il-skip anvil:dom-node="use"></p>
+          <div anvil:name="field_part">
+            <anvil-component type="RepeatingPanel" name="field_panel" prop:item_template="Innovation_Lead.Items.PkField" prop:role='["pk-fields"]'></anvil-component>
+            <p class="small muted">What you type stays in this browser. We don&rsquo;t keep a copy.</p>
+            <div class="ui-row"><anvil-component type="Button" name="example_button" prop:text="Fill with an example" prop:role='["btn", "btn-ghost", "ic-wand"]'></anvil-component><anvil-component type="Button" name="clear_button" prop:text="Clear" prop:role='["btn", "btn-ghost", "ic-trash"]'></anvil-component></div>
+          </div>
+          <div anvil:name="lock_part"><h2>What&rsquo;s in it</h2><ul data-il-skip anvil:dom-node="outline"></ul><p>The first section is on the right. The whole document, in both languages and as a Word file, is part of lifetime access.</p><anvil-component type="Button" name="offer_button" prop:text="See lifetime access" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+        </div>
+        <div>
+          <div class="ui-row pk-acts"><anvil-component type="Button" name="word_button" prop:text="Word file" prop:role='["btn", "btn-primary", "ic-download"]'></anvil-component><anvil-component type="Button" name="copy_button" prop:text="Copy" prop:role='["btn", "ic-copy"]'></anvil-component><anvil-component type="Button" name="md_button" prop:text="Markdown" prop:role='["btn", "ic-download"]'></anvil-component></div>
+          <article class="pk-paper" data-il-skip anvil:dom-node="paper"></article>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

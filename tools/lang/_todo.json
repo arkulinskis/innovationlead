@@ -12,6 +12,10 @@
   "file": "client_code/Layouts/Shell/form_template.html"
  },
  {
+  "en": "Markdown",
+  "file": "client_code/Pages/Kit/form_template.html"
+ },
+ {
   "en": "Classe en français",
   "file": "client_code/Pages/Landing/form_template.html"
  },
@@ -21,6 +25,54 @@
  },
  {
   "en": "Suivre la classe en français",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "Promo & How-to",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "Understand the app in about a minute.",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "Play the Innovation Lead video (1:32)",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "Promo",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "Quick tour",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "Watch the promo on YouTube",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "YouTube",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "Play the Innovation Lead how-to video (5:41)",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "How-to",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "Step by step",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "Watch the how-to on YouTube",
+  "file": "client_code/Pages/Landing/form_template.html"
+ },
+ {
+  "en": "The videos load from YouTube when you press play.",
   "file": "client_code/Pages/Landing/form_template.html"
  },
  {
@@ -54,6 +106,10 @@
  {
   "en": "cr-step have",
   "file": "client_code/Items/PathStep/__init__.py"
+ },
+ {
+  "en": "after good",
+  "file": "client_code/Items/PkFigure/__init__.py"
  },
  {
   "en": "· %d%%",
@@ -136,6 +192,34 @@
   "file": "client_code/Pages/Check/__init__.py"
  },
  {
+  "en": "questions.md",
+  "file": "client_code/Pages/Deck/__init__.py"
+ },
+ {
+  "en": "Relance",
+  "file": "client_code/Pages/Deck/__init__.py"
+ },
+ {
+  "en": "Listen for",
+  "file": "client_code/Pages/Deck/__init__.py"
+ },
+ {
+  "en": "Follow up",
+  "file": "client_code/Pages/Deck/__init__.py"
+ },
+ {
+  "en": "Discovery questions",
+  "file": "client_code/Pages/Deck/__init__.py"
+ },
+ {
+  "en": "m_",
+  "file": "client_code/Pages/Deck/__init__.py"
+ },
+ {
+  "en": "ArrowLeft",
+  "file": "client_code/Pages/Deck/__init__.py"
+ },
+ {
   "en": "Part I: recall drills from the whole program. %d%% “Got it” to pass.",
   "file": "client_code/Pages/Exam/__init__.py"
  },
@@ -196,6 +280,34 @@
   "file": "client_code/Pages/Home/__init__.py"
  },
  {
+  "en": "Real",
+  "file": "client_code/Pages/Hype/__init__.py"
+ },
+ {
+  "en": "Vrai",
+  "file": "client_code/Pages/Hype/__init__.py"
+ },
+ {
+  "en": "It depends",
+  "file": "client_code/Pages/Hype/__init__.py"
+ },
+ {
+  "en": "Hype",
+  "file": "client_code/Pages/Hype/__init__.py"
+ },
+ {
+  "en": "Mythe",
+  "file": "client_code/Pages/Hype/__init__.py"
+ },
+ {
+  "en": "[%s]",
+  "file": "client_code/Pages/Kit/__init__.py"
+ },
+ {
+  "en": "English",
+  "file": "client_code/Pages/Kit/__init__.py"
+ },
+ {
   "en": "Goal reached · +%d XP",
   "file": "client_code/Pages/Labs/__init__.py"
  },
@@ -204,7 +316,23 @@
   "file": "client_code/Pages/Labs/__init__.py"
  },
  {
+  "en": "Ud7qUj2UIIw",
+  "file": "client_code/Pages/Landing/__init__.py"
+ },
+ {
+  "en": "ZVUU4hCUeag",
+  "file": "client_code/Pages/Landing/__init__.py"
+ },
+ {
   "en": "Priya Raman",
+  "file": "client_code/Pages/Landing/__init__.py"
+ },
+ {
+  "en": "Innovation Lead video",
+  "file": "client_code/Pages/Landing/__init__.py"
+ },
+ {
+  "en": "Innovation Lead how-to video",
   "file": "client_code/Pages/Landing/__init__.py"
  },
  {
@@ -213,10 +341,6 @@
  },
  {
   "en": "Round %d: %s",
-  "file": "client_code/Pages/Loop/__init__.py"
- },
- {
-  "en": "st%d",
   "file": "client_code/Pages/Loop/__init__.py"
  },
  {
@@ -264,8 +388,128 @@
   "file": "client_code/Pages/Module/__init__.py"
  },
  {
+  "en": "Who you are, in 60 seconds",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "A recommendation, in 3 minutes",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "Why we shouldn't build this, in 2 minutes",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "Une recommandation, en 3 minutes",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "Pourquoi on ne devrait pas le faire, en 2 minutes",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "The kind of client you help",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "One result, with a number",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "What you'd like to talk about today",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "The decision you want, in the first sentence",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "The problem, in the client's words",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "The number, and where it comes from",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "What could go wrong, said by you first",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "The next step, with a date",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "What you heard and respect in the idea",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "The one reason that settles it",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "What you'd do in its place",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "A question, then silence",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "Le genre de client que vous aidez",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "Ce dont vous aimeriez parler aujourd'hui",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "Ce qui pourrait mal tourner, dit par vous en premier",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "La raison qui tranche",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
+  "en": "Une question, puis le silence",
+  "file": "client_code/Pages/Pitch/__init__.py"
+ },
+ {
   "en": "Vous avez %s de retard. Ce n'est pas grave : repartez d'aujourd'hui, ou ajoutez une heure.",
   "file": "client_code/Pages/Plan/__init__.py"
+ },
+ {
+  "en": "Workshop",
+  "file": "client_code/Pages/Practice/__init__.py"
+ },
+ {
+  "en": "Atelier",
+  "file": "client_code/Pages/Practice/__init__.py"
+ },
+ {
+  "en": "Tender",
+  "file": "client_code/Pages/Practice/__init__.py"
+ },
+ {
+  "en": "Appel d'offres",
+  "file": "client_code/Pages/Practice/__init__.py"
+ },
+ {
+  "en": "Interview",
+  "file": "client_code/Pages/Practice/__init__.py"
+ },
+ {
+  "en": "Entrevue",
+  "file": "client_code/Pages/Practice/__init__.py"
+ },
+ {
+  "en": "Labo de la valeur",
+  "file": "client_code/Pages/Practice/__init__.py"
+ },
+ {
+  "en": "Hype or real",
+  "file": "client_code/Pages/Practice/__init__.py"
  },
  {
   "en": "Model",
@@ -344,6 +588,158 @@
   "file": "client_code/Pages/Study/__init__.py"
  },
  {
+  "en": "Bid",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "Soumissionner",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "Bid on one condition",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "Pass",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "Passer notre tour",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "Clauses",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "Factors",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "Facteurs",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "Decision",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "Fine",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "Ask first",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "Could stop us",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "Ça va",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "À clarifier",
+  "file": "client_code/Pages/Tender/__init__.py"
+ },
+ {
+  "en": "Items a year",
+  "file": "client_code/Pages/Value/__init__.py"
+ },
+ {
+  "en": "Minutes saved per item",
+  "file": "client_code/Pages/Value/__init__.py"
+ },
+ {
+  "en": "Cost of an hour ($)",
+  "file": "client_code/Pages/Value/__init__.py"
+ },
+ {
+  "en": "Items that will use it (%)",
+  "file": "client_code/Pages/Value/__init__.py"
+ },
+ {
+  "en": "Freed time that becomes money (%)",
+  "file": "client_code/Pages/Value/__init__.py"
+ },
+ {
+  "en": "One-time cost ($)",
+  "file": "client_code/Pages/Value/__init__.py"
+ },
+ {
+  "en": "Yearly cost to run ($)",
+  "file": "client_code/Pages/Value/__init__.py"
+ },
+ {
+  "en": "value-sheet.md",
+  "file": "client_code/Pages/Value/__init__.py"
+ },
+ {
+  "en": "- %s: %s - %s: %s - %s: %s",
+  "file": "client_code/Pages/Value/__init__.py"
+ },
+ {
+  "en": "| %s | %s | %s |",
+  "file": "client_code/Pages/Value/__init__.py"
+ },
+ {
+  "en": "Read back what's on the wall",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
+  "en": "Relire ce qui est au mur",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
+  "en": "Make room for whoever is quiet",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
+  "en": "Name the worry in the room",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
+  "en": "Take a coffee break",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
+  "en": "Facts on the wall",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
+  "en": "Faits au mur",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
+  "en": "Trust in the room",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
+  "en": "Confiance dans la salle",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
+  "en": "The sceptic, won over",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
+  "en": "You played it back",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
+  "en": "Your read-back",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
+  "en": "Votre relecture",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
+  "en": "effect weak",
+  "file": "client_code/Pages/Workshop/__init__.py"
+ },
+ {
   "en": "input, textarea, select",
   "file": "client_code/session_guard.py"
  },
@@ -366,5 +762,33 @@
  {
   "en": "[data-key]",
   "file": "client_code/state.py"
+ },
+ {
+  "en": "That question doesn't exist.",
+  "file": "server_code/Practice.py"
+ },
+ {
+  "en": "Choose one of the questions.",
+  "file": "server_code/Practice.py"
+ },
+ {
+  "en": "Choose Real, Hype or It depends.",
+  "file": "server_code/Practice.py"
+ },
+ {
+  "en": "That set doesn't exist.",
+  "file": "server_code/Practice.py"
+ },
+ {
+  "en": "That case doesn't exist.",
+  "file": "server_code/Practice.py"
+ },
+ {
+  "en": "That list doesn't exist.",
+  "file": "server_code/Practice.py"
+ },
+ {
+  "en": "That template doesn't exist.",
+  "file": "server_code/Practice.py"
  }
 ]

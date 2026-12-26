@@ -33,13 +33,24 @@ PAGES = {
     "check": (None, "Where are my gaps?"),
     "studio": (None, "The Clinic"),
     "loop": ("user", "Client Day"),
+    "practice": (None, "Practise the job"),
+    "workshop": (None, "Workshop simulator"),
+    "tender": (None, "Bid or pass"),
+    "deck": (None, "Discovery question deck"),
+    "kit": (None, "Template kit"),
+    "hype": (None, "Hype or real?"),
+    "value": (None, "Value lab"),
+    "vocab": (None, "French business vocabulary"),
+    "pitch": (None, "Record my pitch"),
+    "interview": (None, "Ready for the interview?"),
+    "graveyard": (None, "The pilot graveyard"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
-NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("study", "Review", "cards"),
-       ("plan", "Plan", "calendar")]
-NAV_MORE = [("labs", "Labs", "flask"), ("library", "Library", "book")]
-GUEST_NAV = [("check", "Where are my gaps?", "target"), ("tracks", "Programs", "columns"), ("labs", "Labs", "flask"),
+NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("practice", "Practice", "briefcase"),
+       ("study", "Review", "cards")]
+NAV_MORE = [("plan", "Plan", "calendar"), ("library", "Library", "book")]
+GUEST_NAV = [("check", "Where are my gaps?", "target"), ("tracks", "Programs", "columns"), ("practice", "Practice", "briefcase"),
              ("library", "Library", "book"), ("cases", "Cases", "alert")]
 APP_NAME = "Innovation Lead"
 _r: dict = {"after": "", "listening": False}
@@ -104,6 +115,39 @@ def _form(name):
     if name == "loop":
         from .Pages.Loop import Loop
         return Loop
+    if name == "practice":
+        from .Pages.Practice import Practice
+        return Practice
+    if name == "workshop":
+        from .Pages.Workshop import Workshop
+        return Workshop
+    if name == "tender":
+        from .Pages.Tender import Tender
+        return Tender
+    if name == "deck":
+        from .Pages.Deck import Deck
+        return Deck
+    if name == "kit":
+        from .Pages.Kit import Kit
+        return Kit
+    if name == "hype":
+        from .Pages.Hype import Hype
+        return Hype
+    if name == "value":
+        from .Pages.Value import Value
+        return Value
+    if name == "vocab":
+        from .Pages.Vocab import Vocab
+        return Vocab
+    if name == "pitch":
+        from .Pages.Pitch import Pitch
+        return Pitch
+    if name == "interview":
+        from .Pages.Interview import Interview
+        return Interview
+    if name == "graveyard":
+        from .Pages.Graveyard import Graveyard
+        return Graveyard
     from .Pages.Admin import Admin
     return Admin
 
@@ -123,7 +167,9 @@ def home_page():
     return "home" if state.me() else "landing"
 
 
-MIRRORED = ("module", "tracks", "study", "challenge", "exam", "check")   # pages whose id has a twin in the other class
+MIRRORED = ("module", "tracks", "study", "challenge", "exam", "check", "workshop", "tender", "value", "interview", "graveyard")   # pages whose id has a twin in the other class
+
+SHARED = ("review", "gap", "r", "own")   # words after the page name that are the same in both classes
 
 
 def _class_of(arg):
@@ -132,7 +178,7 @@ def _class_of(arg):
 
 def twin(name, args, lang):
     """The same page in the other class: #module/deal-rfp <-> #module/fr-deal-rfp (cases differ: back to the list)."""
-    if name not in MIRRORED or not args or args[0] in ("review", "gap", "r"):
+    if name not in MIRRORED or not args or args[0] in SHARED:
         return (name, list(args)) if name != "cases" or not args else ("cases", [])
     a = str(args[0])
     if lang == "en":
@@ -168,7 +214,7 @@ def show():
         state.set_lang(name)
         name, args = home_page(), []
         replace(name)
-    elif name in MIRRORED and args and args[0] not in ("review", "gap", "r") and _class_of(args[0]) != state.lang():
+    elif name in MIRRORED and args and args[0] not in SHARED and _class_of(args[0]) != state.lang():
         state.set_lang(_class_of(args[0]))   # a shared link into the other class: follow it
     if name not in PAGES:
         name, args = home_page(), []

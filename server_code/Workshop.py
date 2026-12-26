@@ -13,6 +13,8 @@ A simplified model, and the page says so. The rules (all numbers are here):
     The sceptic says it out loud after three moves if they still don't trust you. Leaving it unanswered costs you.
 Score (100): facts 8 each (56), average trust 20, the sceptic at 50 or more 8, a recap 6, the read-back rubric 10.
 """
+import typing
+
 import anvil.server
 
 from . import common as C
@@ -26,7 +28,7 @@ WORKSHOPS = {"en": content_en_workshops.WORKSHOPS, "fr": content_fr_workshops.WO
 BY_ID = {w["id"]: w for ws in WORKSHOPS.values() for w in ws}
 FREE_IDS = {ws[0]["id"] for ws in WORKSHOPS.values()}
 
-SAY = {
+SAY: dict = {
     "en": {
         "again": "They trust you more now.", "less": "You lost a little trust.", "lot": "You lost trust in the whole room.",
         "guard": "A careful answer. There may be more behind it: earn some trust and ask once more.",
@@ -254,7 +256,7 @@ def replay(w, moves):
     return room
 
 
-def _open(workshop_id):
+def _open(workshop_id) -> typing.Any:
     """(the workshop, None) or (None, a refusal): unknown id, or one that belongs to lifetime access."""
     w = BY_ID.get(workshop_id) if isinstance(workshop_id, str) else None
     if w is None:

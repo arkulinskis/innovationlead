@@ -1,0 +1,27 @@
+<anvil-form layout="Innovation_Lead.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pk pk-value">
+      <div anvil:name="main_part">
+        <a class="pk-back" href="#practice"><i class="ic ic-back"></i>Practice</a>
+        <header class="pk-top"><h1 anvil:dom-node="title"></h1><p anvil:dom-node="client"></p><span class="ui-badge good" anvil:dom-node="best" hidden></span></header>
+        <p class="pk-lead" anvil:dom-node="situation"></p>
+        <div class="pk-value-grid">
+          <div><anvil-component type="RepeatingPanel" name="figure_panel" prop:item_template="Innovation_Lead.Items.PkFigure" prop:role='["pk-figs"]'></anvil-component>
+            <div class="ui-row"><anvil-component type="Button" name="ask_button" prop:text="Take it to finance" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component><anvil-component type="Button" name="export_button" prop:text="Save as text" prop:role='["btn", "btn-primary", "ic-download"]'></anvil-component><anvil-component type="Button" name="clear_button" prop:text="Start over" prop:role='["btn", "btn-ghost", "ic-refresh"]'></anvil-component></div></div>
+          <aside class="pk-sum"><h2>What it adds up to</h2><p class="muted" anvil:dom-node="waiting"></p>
+            <div anvil:dom-node="shown" hidden><dl class="pk-facts"><div><dt>Net per year</dt><dd anvil:dom-node="net"></dd></div><div><dt>Payback</dt><dd anvil:dom-node="payback"></dd></div><div><dt>Three years, at 10%</dt><dd anvil:dom-node="npv"></dd></div></dl><p class="small" anvil:dom-node="path"></p>
+              <h3>If one figure is 20% worse</h3><ul class="pk-swings" anvil:dom-node="swings"></ul></div>
+            <p class="small muted">A simplified model: the same benefit every year, no tax, a 10% discount rate. <a anvil:dom-node="learn">Read the module</a></p></aside>
+        </div>
+        <section class="pk-cfo" anvil:name="cfo_part"><h2>The finance director has two questions</h2>
+          <label class="ui-field"><span anvil:dom-node="cfo1"></span><anvil-component type="TextArea" name="cfo1_box"></anvil-component></label>
+          <label class="ui-field"><span anvil:dom-node="cfo2"></span><anvil-component type="TextArea" name="cfo2_box"></anvil-component></label>
+          <anvil-component type="Button" name="compare_button" prop:text="Answer and compare" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component>
+          <div class="pk-debrief" anvil:name="after_part"><h2>How we&rsquo;d present it</h2><p class="pk-model" anvil:dom-node="model"></p><p><b anvil:dom-node="ours"></b></p><p class="muted small">Our choice for each figure now stands under yours, above.</p>
+            <anvil-component type="Innovation_Lead.Components.Rubric" name="rubric"></anvil-component><anvil-component type="Button" name="save_button" prop:text="Keep my score" prop:role='["btn", "btn-primary", "ic-check"]'></anvil-component>
+            <p class="pk-result" role="status"><b anvil:dom-node="score"></b> <span anvil:dom-node="said"></span></p></div></section>
+      </div>
+      <div class="ui-narrow" anvil:name="missing_part"><h1>That case doesn&rsquo;t exist</h1><a class="ui-btn primary" href="#practice">All practice</a></div>
+    </div>
+  </anvil-block>
+</anvil-form>

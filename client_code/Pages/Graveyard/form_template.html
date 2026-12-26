@@ -1,0 +1,15 @@
+<anvil-form layout="Innovation_Lead.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pk pk-grv">
+      <a class="pk-back" href="#practice"><i class="ic ic-back"></i>Practice</a>
+      <header class="pk-top"><h1>The pilot graveyard</h1><p>Twelve pilots that worked in the demo and never went live. The companies are invented, the ways to fail are not. One is picked each month; all twelve stay open.</p></header>
+      <anvil-component type="RepeatingPanel" name="stone_panel" prop:item_template="Innovation_Lead.Items.PkOption" prop:role='["pk-stones"]'></anvil-component>
+      <section class="pk-grave ui-narrow" anvil:name="grave_part">
+        <h2 anvil:dom-node="name"></h2><p class="muted" anvil:dom-node="client"></p><p class="pk-lead" anvil:dom-node="story"></p>
+        <h3>Which question, asked early, would have saved it?</h3>
+        <anvil-component type="RepeatingPanel" name="ask_panel" prop:item_template="Innovation_Lead.Items.PkOption" prop:role='["pk-opts"]'></anvil-component>
+        <div class="proof" role="status" anvil:dom-node="proof" hidden><h3 anvil:dom-node="verdict"></h3><p anvil:dom-node="why"></p><div class="ui-row"><anvil-component type="Button" name="next_button" prop:text="Next grave" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component><a class="ui-btn ghost" anvil:dom-node="learn">Read the module</a></div></div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -1,0 +1,17 @@
+<anvil-form layout="Innovation_Lead.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ui-narrow pk pk-int">
+      <div anvil:name="list_part"><a class="pk-back" href="#practice"><i class="ic ic-back"></i>Practice</a>
+        <header class="pk-top"><h1>Ready for the interview?</h1><p>Ten situations an interviewer can put in front of a strategy and innovation lead. Answer first, then compare. No account needed.</p><p class="muted" anvil:dom-node="done"></p></header>
+        <anvil-component type="RepeatingPanel" name="question_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component>
+        <p class="small muted">Nobody can promise you the job. These questions show you where your answer is thin.</p></div>
+      <div anvil:name="one_part"><a class="pk-back" href="#interview"><i class="ic ic-back"></i>All ten questions</a>
+        <header class="pk-top"><h1 anvil:dom-node="title"></h1><p class="muted" anvil:dom-node="count"></p><span class="ui-badge good" anvil:dom-node="best" hidden></span></header>
+        <blockquote class="pk-q" anvil:dom-node="q"></blockquote>
+        <p class="muted"><b>What they&rsquo;re checking:</b> <span anvil:dom-node="tests"></span></p>
+        <anvil-component type="Innovation_Lead.Components.Answer" name="answer"></anvil-component>
+        <div class="pk-debrief" anvil:name="after_part"><h3>The answer that sinks people</h3><p anvil:dom-node="trap"></p><div class="ui-row"><a class="ui-btn primary" anvil:dom-node="next"></a><a class="ui-btn" href="#pitch"><i class="ic ic-volume"></i>Say it out loud</a><a class="ui-btn ghost" anvil:dom-node="learn">Read the module</a></div></div></div>
+      <div anvil:name="missing_part"><h1>That question doesn&rsquo;t exist</h1><a class="ui-btn primary" href="#interview">All ten questions</a></div>
+    </div>
+  </anvil-block>
+</anvil-form>

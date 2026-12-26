@@ -1,0 +1,19 @@
+<anvil-form layout="Innovation_Lead.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pk pk-voc">
+      <a class="pk-back" href="#practice"><i class="ic ic-back"></i>Practice</a>
+      <header class="pk-top"><h1>French business vocabulary</h1><p>The words of a Québec boardroom, each in a sentence you could say tomorrow. Where the obvious word is one the Office québécois de la langue française advises against, you&rsquo;ll see both.</p></header>
+      <div anvil:name="list_part">
+        <div class="pk-tools"><anvil-component type="RepeatingPanel" name="cat_panel" prop:item_template="Innovation_Lead.Items.PkOption" prop:role='["pk-chips"]'></anvil-component>
+          <div class="ui-row pk-acts"><anvil-component type="Button" name="quiz_button" prop:text="Quiz me on ten" prop:role='["btn", "btn-primary", "ic-cards"]'></anvil-component><span class="muted" anvil:dom-node="count"></span></div></div>
+        <anvil-component type="RepeatingPanel" name="term_panel" prop:item_template="Innovation_Lead.Items.PkTerm" prop:role='["pk-terms"]'></anvil-component>
+        <p class="small muted"><span anvil:dom-node="voice"></span> <span anvil:dom-node="read"></span></p>
+      </div>
+      <section class="pk-claim" anvil:name="quiz_part">
+        <p class="count" anvil:dom-node="q_count"></p><h2 data-il-skip aria-live="polite" anvil:dom-node="q_en"></h2>
+        <div class="proof" role="status" lang="fr" data-il-skip anvil:dom-node="q_open" hidden><h3 anvil:dom-node="q_fr"></h3><p anvil:dom-node="q_ex"></p></div>
+        <div class="ui-row"><anvil-component type="Button" name="show_button" prop:text="Say it, then check" prop:role='["btn", "btn-primary"]'></anvil-component><anvil-component type="Button" name="yes_button" prop:text="I had it" prop:role='["btn", "btn-primary", "ic-check"]'></anvil-component><anvil-component type="Button" name="no_button" prop:text="Not yet" prop:role='["btn"]'></anvil-component><anvil-component type="Button" name="back_button" prop:text="Back to the list" prop:role='["btn", "btn-ghost"]'></anvil-component></div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

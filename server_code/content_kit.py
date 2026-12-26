@@ -156,4 +156,4 @@ FR = [
                  [["1", "Tout le monde a accès? Premiers irritants", "Responsable du pilote"], ["2 à 4", "Usage, erreurs, un changement par semaine au plus", "Responsable et deux utilisateurs"], ["5 à 7", "Comparaison avec le point de départ. Les finances vérifient les chiffres", "Finances"], ["8", "La décision", "{owner}"]]),
                 ("tip", "Faites signer la règle d'arrêt pendant que tout le monde est optimiste. Plus tard, c'est bien plus difficile.")]},
 ]
-TEMPLATES = {"en": EN, "fr": FR}
+TEMPLATES: dict = {"en": EN, "fr": FR}

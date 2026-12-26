@@ -1,0 +1,20 @@
+<anvil-form layout="Innovation_Lead.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pk pk-deck">
+      <a class="pk-back" href="#practice"><i class="ic ic-back"></i>Practice</a>
+      <header class="pk-top"><h1>Discovery question deck</h1><p>Choose who you&rsquo;re meeting, keep five questions, and leave the rest at the office. Every card says what to listen for.</p></header>
+      <div class="pk-tools">
+        <div><h2>By role</h2><anvil-component type="RepeatingPanel" name="role_panel" prop:item_template="Innovation_Lead.Items.PkOption" prop:role='["pk-chips"]'></anvil-component></div>
+        <div><h2>By industry</h2><anvil-component type="RepeatingPanel" name="industry_panel" prop:item_template="Innovation_Lead.Items.PkOption" prop:role='["pk-chips"]'></anvil-component></div>
+        <div class="ui-row pk-acts"><anvil-component type="Button" name="kept_button" prop:role='["btn", "ic-star"]'></anvil-component><anvil-component type="Button" name="flip_button" prop:role='["btn", "ic-globe"]'></anvil-component><anvil-component type="Button" name="meet_button" prop:text="Meeting mode" prop:role='["btn", "ic-users"]'></anvil-component><anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "ic-print"]'></anvil-component><anvil-component type="Button" name="save_button" prop:text="Save as text" prop:role='["btn", "ic-download"]'></anvil-component></div>
+      </div>
+      <anvil-component type="RepeatingPanel" name="card_panel" prop:item_template="Innovation_Lead.Items.PkCard" prop:role='["pk-cards"]'></anvil-component>
+      <p class="muted" anvil:dom-node="none" hidden>You haven&rsquo;t kept a question yet. Press the star on a card.</p>
+      <div class="pk-meet" role="dialog" aria-modal="true" aria-label="Meeting mode" anvil:name="meet">
+        <p class="count" anvil:dom-node="m_count"></p>
+        <div class="q" aria-live="polite" data-il-skip><h2 anvil:dom-node="m_q"></h2><p><i class="ic ic-volume" aria-hidden="true"></i><span anvil:dom-node="m_listen"></span></p><p><i class="ic ic-arrow" aria-hidden="true"></i><span anvil:dom-node="m_next"></span></p></div>
+        <div class="ui-row"><anvil-component type="Button" name="prev_button" prop:text="Previous" prop:role='["btn", "ic-back"]'></anvil-component><anvil-component type="Button" name="next_button" prop:text="Next" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component><anvil-component type="Button" name="done_button" prop:text="Close" prop:role='["btn", "btn-ghost"]'></anvil-component></div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

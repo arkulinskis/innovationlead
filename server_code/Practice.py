@@ -8,6 +8,8 @@ cards, words known) are one row per person and list. Visitors can use everything
 Free: the first workshop and the first tender of each class and everything else except the kit's three longer templates.
 Lifetime access adds the other workshops, tenders and templates (unlocked(); accounts from before the sale keep it all).
 """
+import typing
+
 import anvil
 import anvil.server
 from anvil.tables import app_tables
@@ -52,7 +54,7 @@ def _id_lang(some_id):
     return "fr" if str(some_id).startswith("fr-") else "en"
 
 
-def _get(index, some_id):
+def _get(index, some_id) -> typing.Any:
     return index.get(some_id) if isinstance(some_id, str) else None
 
 
@@ -145,7 +147,7 @@ def get_practice_log(lang="en"):
 
 
 # ---------------------------------------------------------------------------------- tenders
-def _tender(tender_id):
+def _tender(tender_id) -> typing.Any:
     x = _get(TENDER_BY_ID, tender_id)
     if x is None:
         return None, C.fail("That tender doesn't exist.")
@@ -166,17 +168,18 @@ def get_tender(tender_id):
                 best=best("tender", x["id"]))
 
 
-def _tender_work(x, work):
+def _tender_work(x, work) -> typing.Any:
     """The learner's sheet, cleaned: ({clauses, scores, chance, decision, text}, None) or (None, what is missing)."""
     work = work if isinstance(work, dict) else {}
-    marks = work.get("clauses") if isinstance(work.get("clauses"), dict) else {}
+    marks: typing.Any = work.get("clauses") if isinstance(work.get("clauses"), dict) else {}
     marks = {c[0]: marks.get(c[0]) for c in x["clauses"]}
     if any(v not in ("ok", "ask", "stop") for v in marks.values()):
         return None, "Mark every clause first."
-    given = work.get("scores") if isinstance(work.get("scores"), dict) else {}
+    given: typing.Any = work.get("scores") if isinstance(work.get("scores"), dict) else {}
+    chosen: typing.Any = work.get("chance")
     try:
         scores = {s[0]: max(0, min(5, int(given[s[0]]))) for s in x["scores"]}
-        chance = max(1, min(95, int(work.get("chance"))))
+        chance = max(1, min(95, int(chosen)))
     except (KeyError, TypeError, ValueError):
         return None, "Score all six factors first."
     if work.get("decision") not in ("go", "cond", "no"):
@@ -258,7 +261,7 @@ def save_interview(question_id, answer, points, client_day=None):
 @anvil.server.callable
 def get_graves(lang="en", client_day=None):
     lang, done = _lang(lang), _bests(C.me())
-    rows = PACKS[lang].GRAVES
+    rows: typing.Any = PACKS[lang].GRAVES
     pick = rows[L.today(client_day).month - 1]["id"]
     return {"graves": [dict(_pick(g, "id", "name", "client", "lived", "story", "module"), ask=list(g["ask"]), done=("grave", g["id"]) in done,
                             month=g["id"] == pick) for g in rows]}
@@ -327,7 +330,7 @@ def get_value(case_id):
                           inputs=[{"key": i["key"], "label": i["label"], "sources": [list(s) for s in i["sources"]]} for i in x["inputs"]]), best=best("value", x["id"]))
 
 
-def _value_work(x, picks):
+def _value_work(x, picks) -> typing.Any:
     v = valuemodel.clean(picks if isinstance(picks, dict) else {})
     if v is None:
         return None, "Choose a figure for every line first."
@@ -424,7 +427,7 @@ def save_marks(name, ids):
 
 
 # ---------------------------------------------------------------------------------- the template kit
-def _template(lang, template_id):
+def _template(lang, template_id) -> typing.Any:
     return next((t for t in content_kit.TEMPLATES[_lang(lang)] if t["id"] == template_id), None)
 
 

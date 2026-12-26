@@ -1,0 +1,27 @@
+---
+custom_component: true
+toolbox_item:
+  title: Written answer
+  group: Innovation Lead
+help_text: |
+  A text box, then the model answer and a rubric to tick, then the saved score. Configure it from Python with setup(...).
+---
+<div class="pk-answer">
+  <div anvil:name="write_part">
+    <label class="ui-field"><span anvil:dom-node="label"></span>
+      <anvil-component type="TextArea" name="box" prop:role='["ch-answer"]'></anvil-component>
+    </label>
+    <div class="ui-row between"><span class="small muted">The model answer comes after yours.</span>
+      <anvil-component type="Button" name="hand_button" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component></div>
+  </div>
+  <div anvil:name="model_part">
+    <div class="pk-two">
+      <div><h3>What you wrote</h3><p class="pk-mine" data-il-skip anvil:dom-node="mine"></p></div>
+      <div><h3>One good answer</h3><p class="pk-model" anvil:dom-node="model"></p></div>
+    </div>
+    <h3>Tick what yours really had</h3>
+    <anvil-component type="Innovation_Lead.Components.Rubric" name="rubric"></anvil-component>
+    <anvil-component type="Button" name="save_button" prop:text="Keep my score" prop:role='["btn", "btn-primary", "ic-check"]'></anvil-component>
+    <div class="pk-result" role="status" anvil:name="result_part"><b anvil:dom-node="score"></b><span anvil:dom-node="said"></span><a class="ui-btn primary" href="#auth/signup" anvil:name="join">Create a free account</a></div>
+  </div>
+</div>

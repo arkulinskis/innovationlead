@@ -2,7 +2,7 @@ from anvil import *
 from anvil.js import window
 
 from ._anvil_designer import HomeTemplate
-from ... import px, state
+from ... import desk, px, state
 
 
 def _greeting():
@@ -23,6 +23,7 @@ class Home(HomeTemplate):
         if code and code != claimed:  # a readiness check taken before signing in joins the account
             state.call_quiet("claim_check", code)
             state.store_set("check_claimed", code)
+        desk.flush()   # practice done before signing in joins the account too
         d = state.call("get_dashboard", px.today(), state.lang())
         if d:
             self._draw(d)
@@ -33,10 +34,16 @@ class Home(HomeTemplate):
         first = ((state.me() or {}).get("name") or "").split(" ")[0]
         px.set_text(n["greeting"], "%s, %s" % (_greeting(), first) if first else _greeting())
         bits = [me["title"]] if me.get("title") else []
-        bits += ["%d of %d drills learned" % (d["learned"], d["total_items"]),
-                 "%d of %d modules complete" % (d["modules_done"], d["modules_total"]),
-                 state.plural(len(d["credentials"]), "credential")]
-        px.set_text(n["sub"], " · ".join(bits))
+        bits += (["%d of %d modules complete" % (d["modules_done"], d["modules_total"])] if d["modules_done"] else []) + (
+            ["%d of %d drills learned" % (d["learned"], d["total_items"])] if d["learned"] else []) + (
+            [state.plural(len(d["credentials"]), "credential")] if d["credentials"] else [])
+        if not bits:
+            bits = [state.t("Your first module is under way", "Votre premier module est commencé")]
+        fresh = not (d["learned"] or d["modules_done"] or me["xp"] or d["credentials"])
+        px.set_text(n["sub"], state.t("Start with the first module below. It takes about ten minutes.", "Commencez par le premier module ci-dessous. Il prend environ dix minutes.") if fresh else " · ".join(bits))
+        self.rank_box.visible = not fresh
+        self.review_card.visible = bool(d["due"] or d["learned"])
+        n["due"].hidden = not d["due"]
         px.set_text(n["rank"], r["rank"])
         px.set_text(n["xp"], "%d XP" % me["xp"])
         into = 100 if not r["next_at"] else int(round(100.0 * (me["xp"] - r["floor"]) / (r["next_at"] - r["floor"])))
@@ -72,8 +79,7 @@ class Home(HomeTemplate):
             go.innerHTML = '<i class="ic ic-arrow"></i>' + ("Continue" if st["pct"] else "Begin")
         self.tracks_panel.items = d["tracks"]
         self.creds_panel.items = d["credentials"]
-        self.no_creds.visible = not d["credentials"]
-        self.creds_panel.visible = bool(d["credentials"])
+        self.creds_part.visible = bool(d["credentials"])
         c = d["case"]
         self.case_tone.text, self.case_tone.role = px.tone_badge(c["tone"])
         px.set_text(n["case_where"], "%s · %s" % (c["company"], c["year"]))
@@ -82,23 +88,27 @@ class Home(HomeTemplate):
         n["case_link"].setAttribute("href", "#cases/" + c["id"])
         self._practice(d.get("check"), d.get("loop"))
         self.honour_panel.items = [dict(h, compact=True) for h in d["honour"]]
-        self.no_honour.visible = not d["honour"]
-        self.honour_panel.visible = bool(d["honour"])
+        self.honour_part.visible = bool(d["honour"])
 
     def _practice(self, checks, lp):
-        n = self.dom_nodes
+        """Five rows: the workshop, this week's claims, the pilot of the month, the gap quiz and Client Day, each with the last result."""
+        t = state.t
+        p = state.call_quiet("get_practice", state.lang(), px.today())
+        rows = []
+        if p:
+            w = next((x for x in p["workshops"] if x["best"] is None and not x["locked"]), p["workshops"][0])
+            rows += [{"title": t("Workshop: %s", "Atelier : %s") % w["title"], "sub": w["sub"], "href": "#workshop/" + w["id"], "val": "%d/100" % w["best"] if w["best"] is not None else ""},
+                     {"title": t("Hype or real: this week's ten", "Mythe ou réalité : les dix de la semaine"), "sub": t("Judge the claim, then read the study behind it", "Jugez l'affirmation, puis lisez l'étude qui la soutient"),
+                      "href": "#hype", "val": "%d/100" % p["hype"]["best"] if p["hype"]["best"] is not None else ""},
+                     {"title": t("Pilot of the month: %s", "Pilote du mois : %s") % p["month"]["name"], "sub": t("Which question would have saved it?", "Quelle question l'aurait sauvé?"),
+                      "href": "#graveyard/" + p["month"]["id"], "val": t("Done", "Fait") if p["month"]["done"] else ""}]
         c = (checks or {}).get("gap")
-        n["check_val"].hidden = not c
-        if c:
-            n["check_link"].setAttribute("href", "#check/r/" + c["code"])
-            weak = (state.t(" · gaps: ", " · lacunes : ") + ", ".join(c["weak"])) if c.get("weak") else ""
-            px.set_text(n["check_sub"], "%s · %s%s" % (c["band"], px.date(c["created"], "short"), weak))
-            px.set_text(n["check_val"], "%d/%d" % (c["score"], c["of"]))
-        n["loop_val"].hidden = not lp
-        if lp:
-            n["loop_link"].setAttribute("href", "#loop/" + lp["id"])
-            px.set_text(n["loop_sub"], "%s · %s · average %d%%" % (lp["title"], px.date(lp["finished"], "short"), lp["score"]))
-            px.set_text(n["loop_val"], lp["verdict"])
+        weak = (t(" · gaps: ", " · lacunes : ") + ", ".join(c["weak"])) if c and c.get("weak") else ""
+        rows.append({"title": t("Where are my gaps?", "Où sont mes lacunes?"), "href": "#check/r/" + c["code"], "val": "%d/%d" % (c["score"], c["of"]), "sub": "%s · %s%s" % (c["band"], px.date(c["created"], "short"), weak)} if c
+                    else {"title": t("Where are my gaps?", "Où sont mes lacunes?"), "href": "#check", "sub": t("Five decisions in three minutes: which programs to take, which to skip", "Cinq décisions en trois minutes : quels programmes suivre, lesquels sauter")})
+        rows.append({"title": t("Client Day", "Journée client"), "href": "#loop/" + lp["id"], "val": lp["verdict"], "sub": "%s · %s · %d%%" % (lp["title"], px.date(lp["finished"], "short"), lp["score"])} if lp
+                    else {"title": t("Client Day", "Journée client"), "href": "#loop", "sub": t("One engagement in timed rounds", "Un mandat en rondes chronométrées")})
+        self.practice_panel.items = rows
 
     def _plan(self, p):
         self.plan_card.visible, self.noplan_card.visible = bool(p), not p

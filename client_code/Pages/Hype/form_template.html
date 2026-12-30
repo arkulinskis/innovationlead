@@ -1,0 +1,16 @@
+<anvil-form layout="Innovation_Lead.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ui-narrow pk pk-hype">
+      <a class="pk-back" href="#practice"><i class="ic ic-back"></i>Practice</a>
+      <header class="pk-top"><h1>Hype or real?</h1><p>Clients repeat these. Judge the claim, then see what the study really found. Three sets of ten take turns, one a week, and then come round again.</p></header>
+      <anvil-component type="RepeatingPanel" name="set_panel" prop:item_template="Innovation_Lead.Items.PkOption" prop:role='["pk-chips"]'></anvil-component>
+      <section class="pk-claim" anvil:name="card_part">
+        <p class="count" anvil:dom-node="count"></p><h2 aria-live="polite" anvil:dom-node="claim"></h2>
+        <anvil-component type="RepeatingPanel" name="verdict_panel" prop:item_template="Innovation_Lead.Items.PkOption" prop:role='["pk-three"]'></anvil-component>
+        <div class="proof" role="status" anvil:dom-node="proof" hidden><h3 anvil:dom-node="verdict"></h3><p anvil:dom-node="evidence"></p><p class="ask"><b>Ask the client:</b> <span anvil:dom-node="ask"></span></p><p class="small muted"><span>Source:</span> <a target="_blank" rel="noopener" data-il-skip anvil:dom-node="src"></a>, <span anvil:dom-node="read"></span></p></div>
+        <anvil-component type="Button" name="next_button" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component>
+      </section>
+      <section anvil:name="end_part"><h2 anvil:dom-node="score"></h2><p anvil:dom-node="said"></p><ul class="pk-verdicts" anvil:dom-node="list"></ul><div class="ui-row"><anvil-component type="Button" name="again_button" prop:text="Next set" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component><a class="ui-btn ghost" href="#practice">All practice</a></div></section>
+    </div>
+  </anvil-block>
+</anvil-form>

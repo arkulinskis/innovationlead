@@ -7,7 +7,7 @@ from ... import px, state
 
 class Challenge(ChallengeTemplate):
     """#challenge/<id>: a module's scenario. Write a decision, then the examiners' model answer and rubric
-    appear; tick what the answer covered (self-assessed, 70% to pass). get_challenge, submit_challenge."""
+    appear; tick what the answer covered (self-assessed, 70% to pass). get_challenge, reveal_challenge, submit_challenge."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
@@ -34,7 +34,7 @@ class Challenge(ChallengeTemplate):
         px.set_text(n["situation"], c["situation"])
         px.set_text(n["ask"], c["ask"])
         px.set_text(n["how"], "After you submit, you'll see the examiners' model answer and %d criteria. Tick each one your "
-                    "answer genuinely covered. Be strict: the drill is for you." % len(c["rubric"]))
+                    "answer genuinely covered. Be strict: the drill is for you." % c["criteria"])
         self.attempts_panel.items = [dict(a, pass_mark=r["pass_mark"]) for a in r["attempts"]]
         self.no_attempts.visible = not r["attempts"]
         self.attempts_panel.visible = bool(r["attempts"])
@@ -48,7 +48,9 @@ class Challenge(ChallengeTemplate):
         if len(self.answer) < 40:
             state.toast("Write a few sentences first (at least 40 characters).", "error")
             return
-        c = self.d["challenge"]
+        c = state.call("reveal_challenge", self.id, self.answer)   # the model answer leaves the server only now
+        if not c:
+            return
         px.set_text(self.dom_nodes["mine"], self.answer)
         px.set_text(self.dom_nodes["model"], c["model"])
         self.rubric.items = c["rubric"]
@@ -56,10 +58,6 @@ class Challenge(ChallengeTemplate):
         self.score_actions.visible, self.result_box.visible = True, False
         self.record_button.enabled = True
         self.model_part.scroll_into_view(smooth=True)
-
-    @handle("edit_button", "click")
-    def edit_button_click(self, **event_args):
-        self.write_part.visible, self.model_part.visible = True, False
 
     @handle("record_button", "click")
     def record_button_click(self, **event_args):

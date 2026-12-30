@@ -22,8 +22,17 @@ Forms (Python + HTML templates, a layout, custom components, RepeatingPanels).
 
 ## What it does
 
+**Practice desk (`#practice`, both classes, no account needed).** Everything works the same way: answer first, then compare.
+Workshop simulator (`#workshop/<id>`, `server_code/Workshop.py` replays the moves, `Components/Room` draws the people in 3D),
+tenders (`#tender`), value lab (`#value`, sums in `client_code/valuemodel.py`, shared with the server), question deck (`#deck`),
+template kit (`#kit`, Word files made by `kitfile.py`), hype or real (`#hype`), vocabulary (`#vocab`), pitch recorder (`#pitch`, stays on
+the device), interview questions (`#interview`) and the pilot graveyard (`#graveyard`). Words live in `content_en_*`/`content_fr_*`,
+`content_hype.py`, `content_deck.py`, `content_vocab.py` and `content_kit.py`; model answers leave the server only after an answer is handed in.
+What lifetime access adds is set in `lifetime_config.py`; everything is open until the Stripe key exists.
+
 **For everyone (no account needed):**
-- **Landing page** (`#landing`, Persuade): the hero is the **strategy wall** (`Components/StrategyWall`, `PX.wall`):
+- **Landing page** (`#landing`, Persuade): the hero is the **workshop room** (`Components/Room`), an example three moves in where the
+  visitor asks the next questions. Below it, the **strategy wall** (`Components/StrategyWall`, `PX.wall`):
   eight sticky notes from a fictional insurer's IT shopping list sort themselves into Now / Next / Later, two wishes get
   parked ("Agents for everything", "A brand new CRM") and the 3-year value counts up; each note links to its module.
   Then the three layers, practice tools, "order-taker vs lead", the programs, the two classes, labs, case files, a

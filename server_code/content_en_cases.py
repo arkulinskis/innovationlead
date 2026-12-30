@@ -119,7 +119,7 @@ CASES = [
         "lesson": "A customer-facing AI speaks for the company. Ground it in the authoritative policy source, test it on high-stakes questions, give it a clear path to a human, and agree with legal before launch who owns its answers.",
         "modules": ["ai-risk", "ai-agents"],
         "sources": [("Civil Resolution Tribunal: Moffatt v. Air Canada, 2024 BCCRT 149", "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do"),
-                    ("Legal 500 analysis: airline ordered to compensate a BC man over chatbot advice (2024)", "https://www.legal500.com/intelligence/canada/technology/airline-ordered-to-compensate-a-bc-man-because-its-chatbot-provided-inaccurate-information")],
+                    ("The Guardian: Air Canada ordered to pay customer misled by chatbot (February 2024)", "https://www.theguardian.com/world/2024/feb/16/air-canada-chatbot-lawsuit")],
     },
     {
         "id": "klarna", "company": "Klarna", "year": "2025", "role": "AI customer service",

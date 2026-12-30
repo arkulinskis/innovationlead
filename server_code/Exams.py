@@ -87,8 +87,28 @@ def get_exam(track_id):
         ex = app_tables.exams.add_row(user=me, track=track_id, started=C.now(), finished=None, card_score=0, scenario_score=0,
                                       passed=False, detail={"items": pick}, is_demo=False)
     pick = (ex["detail"] or {}).get("items") or []
-    return C.ok(state="ready", exam_id=ex.get_id(), items=[K.item_public(i) for i in pick if i in K.ITEMS],
+    return C.ok(state="ready", needs_name=not me["display_name"], handed_in=bool((ex["detail"] or {}).get("answer")), exam_id=ex.get_id(), items=[K.item_public(i) for i in pick if i in K.ITEMS],
                 capstone=K.challenge_public(t["capstone"]), **out)
+
+
+@anvil.server.callable(require_user=True)
+def reveal_capstone(exam_id, answer):
+    """Hand in the capstone answer: it is kept as it is, then the model answer and the rubric come back. Asking again
+    (after a reload) returns the answer already handed in, so nobody rewrites theirs after reading the examiners'."""
+    me = C.require_user()
+    ex = C.row_by_id(app_tables.exams, exam_id)
+    if ex is None or ex["user"] != me:
+        return C.fail("That examination isn't yours.")
+    if ex["finished"]:
+        return C.fail("This examination was already submitted.")
+    detail = dict(ex["detail"] or {})
+    if not detail.get("answer"):
+        text = C.text(answer, 8000, multiline=True)
+        if len(text) < 80:
+            return C.fail("Write your answer to the scenario: at least a short paragraph (80 characters).")
+        detail["answer"] = text
+        ex["detail"] = detail
+    return C.ok(answer=detail["answer"], **K.reveal(K.TRACK_BY_ID[ex["track"]]["capstone"]))
 
 
 @anvil.server.callable(require_user=True)
@@ -106,9 +126,11 @@ def submit_exam(exam_id, ratings, answer, points, honour, client_day=None):
     pick = (ex["detail"] or {}).get("items") or []
     if not isinstance(ratings, dict) or any(i not in ratings for i in pick):
         return C.fail("Rate every recall item before submitting.")
-    answer = C.text(answer, 8000, multiline=True)
+    answer = (ex["detail"] or {}).get("answer") or C.text(answer, 8000, multiline=True)   # the first answer handed in counts
     if len(answer) < 80:
         return C.fail("Write your answer to the scenario: at least a short paragraph (80 characters).")
+    if not me["display_name"]:
+        return C.fail("Add your name first: it is printed on the certificate.")
     got = sum(1 for i in pick if ratings.get(i) is True)
     drill = int(round(100.0 * got / len(pick))) if pick else 0
     clean, scenario = L.score_points(points, len(t["capstone"]["rubric"]))

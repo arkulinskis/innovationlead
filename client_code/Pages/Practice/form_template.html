@@ -1,0 +1,16 @@
+<anvil-form layout="Innovation_Lead.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pk">
+      <header class="pk-top"><h1>Practise the job</h1><p>Every exercise works the same way: you answer first, then you see a good answer and why it holds. Clients and companies are invented. The studies and laws are real, with their source.</p></header>
+      <div class="pk-hub">
+        <section class="wide"><h2>Run a workshop</h2><p class="muted">One hour, five people, one of them with their arms folded.</p><anvil-component type="RepeatingPanel" name="workshop_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component></section>
+        <section><h2>Bid or pass</h2><p class="muted">Read the tender, mark the clauses, defend the decision.</p><anvil-component type="RepeatingPanel" name="tender_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component></section>
+        <section><h2>Build the numbers</h2><p class="muted">Sources that disagree, and a finance director who asks.</p><anvil-component type="RepeatingPanel" name="value_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component></section>
+        <section><h2>Say it out loud</h2><p class="muted">For the interview, and for the first five minutes of a meeting.</p><anvil-component type="RepeatingPanel" name="speak_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component></section>
+        <section><h2>Five minutes</h2><p class="muted">Short ones, for the bus.</p><anvil-component type="RepeatingPanel" name="quick_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component></section>
+        <section><h2>Take it to the client</h2><p class="muted">Material you can use this week.</p><anvil-component type="RepeatingPanel" name="meeting_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component></section>
+        <section anvil:name="log_part"><h2>Your last runs</h2><anvil-component type="RepeatingPanel" name="log_panel" prop:item_template="Innovation_Lead.Items.PkRow" prop:role='["pk-rows"]'></anvil-component></section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

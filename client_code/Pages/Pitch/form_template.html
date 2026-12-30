@@ -1,0 +1,14 @@
+<anvil-form layout="Innovation_Lead.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pk pk-pitch">
+      <a class="pk-back" href="#practice"><i class="ic ic-back"></i>Practice</a>
+      <header class="pk-top"><h1>Record my pitch</h1><p>Say it to an empty room first. The recording stays in this browser, on this device. It isn&rsquo;t sent to us or to anyone, and you can delete it here.</p></header>
+      <anvil-component type="RepeatingPanel" name="topic_panel" prop:item_template="Innovation_Lead.Items.PkOption" prop:role='["pk-chips", "big"]'></anvil-component>
+      <div class="pk-kit-grid">
+        <div class="pk-rec" anvil:dom-node="rec"></div>
+        <div><h2>Did you say it?</h2><p class="muted">Listen once without stopping, then tick what you really heard.</p><anvil-component type="Innovation_Lead.Components.Rubric" name="rubric"></anvil-component>
+          <label class="ui-field"><span>Your key words <em>(five at most: a full script sounds read)</em></span><anvil-component type="TextArea" name="notes_box"></anvil-component></label></div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

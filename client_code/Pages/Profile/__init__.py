@@ -17,6 +17,8 @@ class Profile(ProfileTemplate):
         state.set_control_attr(self.title_box, "maxlength", "80")
         self._show_me()
         self._show_theme()
+        self.games_panel.add_event_handler("x-changed", self._show_games)
+        self._show_games()
 
     def _show_me(self):
         me = state.me()
@@ -30,6 +32,12 @@ class Profile(ProfileTemplate):
         self.honour_box.checked = bool(me.get("honour_roll"))
         self.admin_link.visible = bool(me.get("is_admin"))
         self.lifetime_link.visible = lifetime.gate_on()
+
+    def _show_games(self, **event_args):
+        d = state.call_quiet("my_games")
+        items = d["items"] if d else []
+        self.games_panel.items = items
+        self.games_card.visible = bool(items)
 
     def _show_theme(self):
         t = state.theme()

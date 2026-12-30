@@ -46,6 +46,7 @@ PAGES = {
     "graveyard": (None, "The pilot graveyard"),
     "audio": (None, "Listen to the course"),
     "profile": ("user", "Your profile"),
+    "connect": ("user", "Connect a game"),
     "admin": ("admin", "Admin"),
 }
 NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("practice", "Practice", "briefcase"),
@@ -110,6 +111,9 @@ def _form(name):
     if name == "profile":
         from .Pages.Profile import Profile
         return Profile
+    if name == "connect":
+        from .Pages.Connect import Connect
+        return Connect
     if name == "check":
         from .Pages.Check import Check
         return Check

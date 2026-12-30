@@ -772,6 +772,81 @@ kit = call("get_kit", "en")["templates"]
 assert [t["locked"] for t in kit] == [False, True, True, True] and len(kit[1]["blocks"]) < 4, "a locked template shows its first section only"
 M["Lifetime"].unlocked = _un
 
+# ---------------------------------------------------------------------------------- lessons in games (PlayAlong)
+PA = M["PlayAlong"]
+class _Body:
+    def __init__(self, d): self.d = d
+    def get_bytes(self): return self.d
+def ask(path, raw=None, **q):
+    anvil.server.request = type("R", (), {"body": _Body(raw if raw is not None else json.dumps(q).encode())})()
+    as_user(None)
+    return json.loads(anvil.server.ENDPOINTS["/play/" + path]().body)
+import re  # noqa: E402
+assert ask("start", app="someothergame")["why"] == "ask" and ask("start", raw=b"\xff{")["why"] == "ask" and ask("start", raw=b"[1]")["why"] == "ask"
+st = ask("start", app="cityfuntime")
+assert re.fullmatch(r"[A-Z2-9]{4}-[A-Z2-9]{4}", st["code"]) and st["page"] == "#connect/" + st["code"].replace("-", "")
+assert ask("claim", secret=st["secret"])["status"] == "waiting" and ask("claim", secret="x" * 43)["status"] == "gone" and ask("claim")["status"] == "gone"
+assert denied("play_look", st["code"]) and denied("play_connect", st["code"]), "sign in first"
+as_user(ana)
+assert call("play_look", "NOPE1234")["found"] is False and call("play_look", None)["found"] is False
+r = call("play_look", st["code"].lower())
+assert r["found"] and r["game"] == "City Fun Time" and r["may"] is True
+ok(call("play_connect", st["code"]))
+bad(call("play_connect", st["code"]), "a code works once")
+key = ask("claim", secret=st["secret"])
+assert key["status"] == "ready" and ask("claim", secret=st["secret"])["status"] == "gone", "the key is handed out once"
+key = key["key"]
+assert not [r for r in T.play_links.search() if key in (r["key_hash"], r["code"], r["secret_hash"])], "only its hash is stored"
+ls = ask("lessons", key=key)
+assert ls["ok"] and ls["access"] == "everyone" and len(ls["lessons"]) > 300 and all(x["open"] for x in ls["lessons"]) and {x["lang"] for x in ls["lessons"]} == {"en", "fr"}
+assert "@" not in json.dumps({k: v for k, v in ls.items() if k != "lessons"}), "no email address goes to a game"
+assert ask("lessons", key="z" * 43)["why"] == "key" and ask("lessons")["why"] == "key"
+LID = ls["lessons"][0]["id"]
+assert ask("lesson", key=key, id=LID)["why"] == "setup", "no App Secret yet"
+anvil.secrets.SECRETS["voice_key"] = "https://%s@voice.example.dev" % ("ab" * 32)
+r = ask("lesson", key=key, id=LID)
+assert r["ok"] and r["says"][0][0] >= 0 and [x[0] for x in r["says"]] == sorted(x[0] for x in r["says"]) and r["says"][-1][0] < r["secs"] * 1000
+import hashlib, hmac  # noqa: E401,E402
+path, exp, sig = re.fullmatch(r"https://voice.example.dev/(innovationlead/[\w-]+\.mp3)\?exp=(\d+)&sig=(\w+)", r["url"]).groups()
+assert sig == hmac.new(b"ab" * 32, ("GET\n%s\n%s" % (path, exp)).encode(), hashlib.sha256).hexdigest()
+assert ask("lesson", key=key, id="nope")["why"] == "ask"
+for t in __import__("app.play_data", fromlist=["x"]).TRACKS:   # every lesson's captions open and stay inside the recording
+    says = json.loads(PA.zlib.decompress(PA.base64.b85decode(t[6])))
+    assert says and all(0 <= a[0] <= b[0] < t[5] * 1000 + 1000 for a, b in zip(says, says[1:] or says)) and max(len(x[1]) for x in says) <= 180, t[0]
+as_user(ana)
+assert denied("admin_play", "nobody"), "only admins decide who may listen"
+mine = call("my_games")["items"]
+assert len(mine) == 1 and mine[0]["plays"] == 1
+as_user(bob)
+assert call("my_games")["items"] == []
+bad(call("disconnect_game", mine[0]["id"]), "someone else's game")
+C_ = M["common"]
+C_.set_setting("play_access", "nobody")
+assert ask("lesson", key=key, id=LID)["why"] == "off" and not any(x["open"] for x in ask("lessons", key=key)["lessons"])
+C_.set_setting("play_access", "buyers")
+assert ask("lesson", key=key, id=LID)["ok"], "no Stripe key yet: everything is free"
+gate = M["Lifetime"].unlocked
+M["Lifetime"].unlocked = lambda user=None, s=None: False
+assert ask("lesson", key=key, id=LID)["why"] == "locked"
+M["Lifetime"].unlocked = gate
+C_.set_setting("play_access", "everyone")
+ana["enabled"] = False
+assert ask("lessons", key=key)["why"] == "key", "a switched-off account"
+ana["enabled"] = True
+as_user(ana)
+ok(call("disconnect_game", mine[0]["id"]))
+assert ask("lesson", key=key, id=LID)["why"] == "key"
+st = ask("start", app="cityfuntime")
+row = next(r for r in T.play_links.search() if r["user"] is None)
+row["created"] = now - dt.timedelta(minutes=30)
+as_user(ana)
+bad(call("play_connect", st["code"]), "too late")
+assert ask("claim", secret=st["secret"])["status"] == "gone"
+ask("start", app="cityfuntime")
+assert len(list(T.play_links.search())) == 1, "old codes are swept"
+anvil.secrets.SECRETS.pop("voice_key")
+as_user(None)
+
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
 PUBLIC = {"get_practice", "get_workshop", "play_workshop", "debrief_workshop", "get_tender", "reveal_tender", "get_interview", "reveal_interview", "get_graves", "answer_grave",

@@ -12,7 +12,8 @@ APP_NAME = "Innovation Lead"
 PRICE = 39
 FREE = ["The whole course, both classes, exams and certificates", "One full workshop and one full tender in each class",
         "Question deck, vocabulary, value lab, interview practice", "The follow-up email template"]
-PAID = ["Four more workshops: two in English, two in French", "Four more tenders to read, score and decide",
+PAID = ["339 recordings: the course read aloud, 21 hours",
+        "Four more workshops: two in English, two in French", "Four more tenders to read, score and decide",
         "Business case, workshop agenda and pilot plan, in both languages", "Word files, ready for your next client meeting"]
 CAPS = {}
 FREE_CAPS = {}

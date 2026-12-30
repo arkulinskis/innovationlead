@@ -175,3 +175,9 @@ Sign-up keeps the tick box (`legal.consent_field()` in Pages/Auth). Feedback = P
 - **Checks:** `Check.py` deals questions without answers; `reveal_check` records the first choice; `save_check` scores.
   Program check 5/5 -> `Curriculum.tested_out` -> exam ready.
 - **Client Day:** `Loops.py` builds formats from `content_<lang>_days.DAYS`; rounds are challenges `cd-<fmt>-<kind>`.
+
+## Recorded lessons
+`#audio` (Pages/Audio) and the bar on lesson pages (Components/RecordingBar) play the course read aloud, from the private Cloudflare bucket `yourupskill-voice`.
+The paywall (server_code/Recordings.py) is ALWAYS up, also before a Stripe key exists: only the free sample plays without a purchase. App Secret `voice_key`.
+Shared files: edit them in APP_MAKER/new-dawn/kit/voice and run `voice_rollout.py apply`, not here. `recordings_data.py` is generated. After changing course text: course-voice/run.py, media/voice/voice_r2.py upload, `voice_rollout.py data`.
+Test: `python tools/testing/test_recordings.py`.

@@ -34,6 +34,11 @@
           <anvil-component type="Button" name="reset_button" prop:text="Email me a reset link" prop:role='["btn", "ic-mail"]'></anvil-component>
         </div>
       </div>
+      <div class="ui-card ui-stack pf-games" anvil:name="games_card">
+        <h2 class="px-ph">Connected games</h2>
+        <p class="muted small">These games can play you the lessons. Disconnect one and it stops at once.</p>
+        <anvil-component type="RepeatingPanel" name="games_panel" prop:item_template="Innovation_Lead.Items.GameRow"></anvil-component>
+      </div>
       <div class="ui-card pf-more">
         <div class="pf-links">
           <a href="#credentials"><i class="ic ic-award"></i>Your credentials</a>

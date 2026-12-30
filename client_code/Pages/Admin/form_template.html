@@ -27,6 +27,16 @@
           <anvil-component type="Button" name="items_button" prop:text="Item sales" prop:role='["btn"]'></anvil-component>
           <anvil-component type="Button" name="plans_button" prop:text="Paid plans" prop:role='["btn"]'></anvil-component>
         </div>
+        <div class="ui-card ui-stack ad-play">
+          <h2 class="px-ph">Lessons in games</h2>
+          <p class="muted small">City Fun Time can play the recorded lessons to people who connect their account. Who may listen there?</p>
+          <div class="ui-seg" role="group" aria-label="Who may listen in games">
+            <button type="button" anvil:name="play_everyone" data-play="everyone" anvil:on-dom:click="self.play_click">Everyone with an account</button>
+            <button type="button" anvil:name="play_buyers" data-play="buyers" anvil:on-dom:click="self.play_click">Buyers only</button>
+            <button type="button" anvil:name="play_nobody" data-play="nobody" anvil:on-dom:click="self.play_click">Nobody</button>
+          </div>
+          <anvil-component type="Label" name="play_line" prop:role='["fine-print"]'></anvil-component>
+        </div>
       </div>
 
       <div anvil:name="credentials_part">

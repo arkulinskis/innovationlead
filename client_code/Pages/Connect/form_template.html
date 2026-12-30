@@ -1,0 +1,26 @@
+<anvil-form layout="Innovation_Lead.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ui-narrow">
+      <div class="ui-card ui-stack cn-card">
+        <anvil-component type="Label" name="title" prop:role='["pf-title"]'></anvil-component>
+        <anvil-component type="Label" name="lead"></anvil-component>
+        <div anvil:name="ask_part" class="ui-stack">
+          <p class="cn-code" anvil:dom-node="code"></p>
+          <ul class="cn-list">
+            <li>It can play you the recorded lessons and show their text.</li>
+            <li>It never sees your email address, your password or your results.</li>
+            <li>You can disconnect it any time, in the game or on your profile page.</li>
+          </ul>
+          <div class="ui-row">
+            <anvil-component type="Button" name="yes_button" prop:text="Connect" prop:role='["btn", "btn-primary"]'></anvil-component>
+            <anvil-component type="Button" name="other_button" prop:text="Use another account" prop:role='["btn"]'></anvil-component>
+          </div>
+        </div>
+        <div anvil:name="code_part" class="vf-form">
+          <anvil-component type="TextBox" name="code_box" prop:placeholder="ABCD-2345" prop:role='["vf-code"]'></anvil-component>
+          <anvil-component type="Button" name="code_button" prop:text="Continue" prop:role='["btn", "btn-primary"]'></anvil-component>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -41,6 +41,22 @@ class Admin(AdminTemplate):
         self.demo_line.text = "Demo data is %s (%d demo people). Manage it in the Demo data tab." % (
             d["demo"]["state"], d["demo"]["counts"].get("users", 0))
 
+        self._play()
+
+    # ---- lessons in games (server_code/PlayAlong.py)
+    def _play(self, access=None):
+        d = state.call("admin_play", access)
+        if not d:
+            return
+        for name, el in (("everyone", self.play_everyone), ("buyers", self.play_buyers), ("nobody", self.play_nobody)):
+            el.classes["on"] = name == d["access"]
+        self.play_line.text = "%s connected, %s played there." % (state.plural(d["links"], "game"), state.plural(d["plays"], "lesson"))
+        if not d["ready"]:
+            self.play_line.text += " The App Secret voice_key is missing, so nothing can play yet."
+
+    def play_click(self, event):
+        self._play(event.currentTarget.getAttribute("data-play"))
+
     # ---- payments (template; everything stays free until the App Secret stripe_secret_key is set)
     @handle("lifetime_button", "click")
     def lifetime_button_click(self, **event_args):

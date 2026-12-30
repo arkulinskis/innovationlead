@@ -31,6 +31,7 @@ KEY = "innovationlead"
 NAME, IMAGE = KEY + "-dev", "anvilworks/anvil-app-server:1.18.0"
 PORT = 3100 + sum(map(ord, KEY)) % 800  # one port per app, so several apps can run side by side
 URL = "http://localhost:%d" % PORT
+VOICE = pathlib.Path.home() / ".yourupskill" / "voice_key.txt"   # the recordings' App Secret, for connect.js (never in the repo)
 AXE = pathlib.Path("C:/Users/arkvi/Documents/CLAUDE/APP_MAKER/vendor/axe-core/axe.min.js")  # a11y.js's checker
 
 
@@ -64,7 +65,8 @@ def start(restart=False):
         sh("docker", "volume", "rm", KEY + "-app", check=False)  # fresh copy: no files left over from old versions
         sh("docker", "create", "--name", NAME, "-p", "%d:%d" % (PORT, PORT), "-v", KEY + "-app:/apps/MainApp",
            "-v", KEY + "-data:/anvil-data", IMAGE, "--app", "MainApp", "--origin", URL,
-           "--auto-migrate", "--secret", "admin_emails=admin@example.com")  # new tables/columns apply to the local database (--ignore-invalid-schema would block that)
+           "--auto-migrate", "--secret", "admin_emails=admin@example.com",
+           *(["--secret", "voice_key=" + VOICE.read_text(encoding="utf-8").strip()] if VOICE.exists() else []))  # new tables/columns apply to the local database (--ignore-invalid-schema would block that)
         copy_app()
         sh("docker", "start", NAME)
         print("starting the App Server ...")
@@ -126,7 +128,7 @@ def main():
     out = pathlib.Path(tempfile.mkdtemp(prefix=KEY + "-ui-"))
     failed = False
     only = args[args.index("--only") + 1] if "--only" in args else None  # e.g. --only a11y.js
-    for script, window in (("flow.js", "1280,1000"), ("phone.js", "390,844"), ("admin.js", "1280,1000"), ("lifetime.js", "1280,1000"), ("items.js", "1280,1000"), ("plans.js", "1280,1000"), ("a11y.js", "1280,1000"),
+    for script, window in (("flow.js", "1280,1000"), ("phone.js", "390,844"), ("admin.js", "1280,1000"), ("lifetime.js", "1280,1000"), ("items.js", "1280,1000"), ("plans.js", "1280,1000"), ("connect.js", "1280,1000"), ("a11y.js", "1280,1000"),
                            ("design.js", "1280,1000"), ("design.js", "390,844")):
         if only and script != only:
             continue

@@ -34,6 +34,7 @@ PAGES = {
     "studio": (None, "The Clinic"),
     "loop": ("user", "Client Day"),
     "profile": ("user", "Your profile"),
+    "connect": ("user", "Connect a game"),
     "admin": ("admin", "Admin"),
 }
 NAV = [("home", "Home", "home"), ("tracks", "Programs", "columns"), ("study", "Review", "cards"),
@@ -95,6 +96,9 @@ def _form(name):
     if name == "profile":
         from .Pages.Profile import Profile
         return Profile
+    if name == "connect":
+        from .Pages.Connect import Connect
+        return Connect
     if name == "check":
         from .Pages.Check import Check
         return Check

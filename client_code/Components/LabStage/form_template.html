@@ -1,24 +1,24 @@
 ---
 custom_component: true
-properties:
-  - name: lab
-    type: string
-    default_value: ""
-    description: "Which lab to mount: funnel, tam, zopa, unit or forecast"
 events:
-  - name: lab_done
-    description: "The learner reached the lab's goal"
-    parameters:
-      - name: score
-        description: 0-100
-      - name: detail
-        description: a JSON string with what they chose
-toolbox_item:
-  title: Lab stage
-  group: Innovation Lead
-help_text: |
+- description: The learner reached the lab's goal
+  name: lab_done
+  parameters:
+  - description: 0-100
+    name: score
+  - description: a JSON string with what they chose
+    name: detail
+help_text: |-
   Mounts one of the in-browser labs from theme/assets/px-labs.js (PX.lab) when shown and removes it when hidden.
   Raises lab_done(score, detail) once when the learner reaches the goal.
+properties:
+- default_value: ''
+  description: 'Which lab to mount: funnel, tam, zopa, unit or forecast'
+  name: lab
+  type: string
+toolbox_item:
+  group: Innovation Lead
+  title: Lab stage
 ---
 <div class="px-labstage-host">
   <div class="px-labstage" anvil:dom-node="box"></div>

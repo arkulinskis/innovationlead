@@ -1,16 +1,15 @@
 ---
 custom_component: true
+help_text: The examiners' criteria as tick boxes (self-assessed). value() gives a list of True/False, one per criterion.
 properties:
-  - name: items
-    type: object
-    default_value: []
-    description: The examiners' criteria (a list of strings)
-    default_binding_prop: true
+- default_binding_prop: true
+  default_value: []
+  description: The examiners' criteria (a list of strings)
+  name: items
+  type: object
 toolbox_item:
-  title: Rubric
   group: Innovation Lead
-help_text: |
-  The examiners' criteria as tick boxes (self-assessed). value() gives a list of True/False, one per criterion.
+  title: Rubric
 ---
 <div class="px-rubric-host">
   <anvil-component type="RepeatingPanel" name="panel" prop:item_template="Innovation_Lead.Items.RubricRow" prop:role='["px-rubric"]'></anvil-component>

@@ -1,19 +1,18 @@
 ---
 custom_component: true
+help_text: The Innovation Lead certificate (PX.cert in theme/assets/px-kit.js), drawn at 1000x707 and scaled to the width it is given.
 properties:
-  - name: cert
-    type: object
-    default_value: null
-    description: "The credential: {holder, credential, code, issued, status, demo, modules, track}"
-    default_binding_prop: true
-  - name: decorative
-    type: boolean
-    default_value: false
-    description: Hidden from screen readers (a sample or a thumbnail inside a link that already says what it is)
+- default_binding_prop: true
+  default_value: null
+  description: 'The credential: {holder, credential, code, issued, status, demo, modules, track}'
+  name: cert
+  type: object
+- default_value: false
+  description: Hidden from screen readers (a sample or a thumbnail inside a link that already says what it is)
+  name: decorative
+  type: boolean
 toolbox_item:
-  title: Certificate
   group: Innovation Lead
-help_text: |
-  The Innovation Lead certificate (PX.cert in theme/assets/px-kit.js), drawn at 1000x707 and scaled to the width it is given.
+  title: Certificate
 ---
 <div class="px-cert-host"><div class="px-cert-wrap" anvil:dom-node="wrap"></div></div>

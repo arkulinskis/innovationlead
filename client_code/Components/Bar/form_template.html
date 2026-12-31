@@ -1,19 +1,18 @@
 ---
 custom_component: true
+help_text: A thin progress bar in the brand colour. The fill grows with a transform (no layout animation).
 properties:
-  - name: pct
-    type: number
-    default_value: 0
-    description: Progress, 0 to 100
-    default_binding_prop: true
-  - name: label
-    type: string
-    default_value: "Progress"
-    description: What the bar measures (read out by screen readers)
+- default_binding_prop: true
+  default_value: 0
+  description: Progress, 0 to 100
+  name: pct
+  type: number
+- default_value: Progress
+  description: What the bar measures (read out by screen readers)
+  name: label
+  type: string
 toolbox_item:
-  title: Progress bar
   group: Innovation Lead
-help_text: |
-  A thin progress bar in the brand colour. The fill grows with a transform (no layout animation).
+  title: Progress bar
 ---
 <div class="px-bar-host"><div class="px-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" anvil:dom-node="bar"><i anvil:dom-node="fill"></i></div></div>

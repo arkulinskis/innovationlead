@@ -1,23 +1,22 @@
 ---
 custom_component: true
+help_text: A progress ring (PX.ring in theme/assets/px-kit.js).
 properties:
-  - name: pct
-    type: number
-    default_value: 0
-    description: Progress, 0 to 100
-    default_binding_prop: true
-  - name: size
-    type: number
-    default_value: 64
-    description: Width and height in pixels
-  - name: label
-    type: string
-    default_value: ""
-    description: Text in the middle (empty = the percentage)
+- default_binding_prop: true
+  default_value: 0
+  description: Progress, 0 to 100
+  name: pct
+  type: number
+- default_value: 64
+  description: Width and height in pixels
+  name: size
+  type: number
+- default_value: ''
+  description: Text in the middle (empty = the percentage)
+  name: label
+  type: string
 toolbox_item:
-  title: Progress ring
   group: Innovation Lead
-help_text: |
-  A progress ring (PX.ring in theme/assets/px-kit.js).
+  title: Progress ring
 ---
 <span class="px-ring-host" anvil:dom-node="box"></span>

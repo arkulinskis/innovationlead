@@ -1,19 +1,18 @@
 ---
 custom_component: true
+help_text: The Innovation Lead verification stamp, drawn by PX.seal in theme/assets/px-kit.js.
 properties:
-  - name: size
-    type: number
-    default_value: 120
-    description: Width and height in pixels
-    default_binding_prop: true
-  - name: decorative
-    type: boolean
-    default_value: false
-    description: Hidden from screen readers (when the words around it already say it)
+- default_binding_prop: true
+  default_value: 120
+  description: Width and height in pixels
+  name: size
+  type: number
+- default_value: false
+  description: Hidden from screen readers (when the words around it already say it)
+  name: decorative
+  type: boolean
 toolbox_item:
-  title: Verification stamp
   group: Innovation Lead
-help_text: |
-  The Innovation Lead verification stamp, drawn by PX.seal in theme/assets/px-kit.js.
+  title: Verification stamp
 ---
 <span class="px-seal-host"><span class="px-seal-box" anvil:dom-node="box"></span></span>

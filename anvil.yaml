@@ -746,7 +746,8 @@ runtime_options:
 secrets:
   voice_key:
     type: secret
-    value: {IIHH6EYP345QKOZ4: ''}
+    value:
+      IIHH6EYP345QKOZ4: {? '' : zcDjsjTAor+Ffm1pLg6fUBCv4FaKdxo+ptb24W2AQoqqQWY553XdSJDQrndY0syPHLVWnpXkbe/wdKJKGoIeDv9Q7zu9e+GYrzpzkDLZSN2sbMFaX8OUa/YuzJltuh+t/TYc/Fl0p4BakREdpANGBZX955r1XZgVrhUcZCYp0vAqqMib4XIRhieLghUjDkEt05hxaNZR2MT1you69C0pPUoLijEXIBdc3CmvoAZ4sq0638vfaN6tJ5x6S0AUJrmLeGJqkOMHlO4+cy94TjXJN4pOlDTkXOwdm5YOzJxqqlNT7GT2ApZ/sr8sdJ3TOHN7K3Xqhis+dCU0y1k=}
 services:
 - client_config: {enable_v2: true}
   server_config: {}

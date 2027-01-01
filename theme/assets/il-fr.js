@@ -242,6 +242,7 @@ window.IL_FR = {
 "Finish every round first.": "Terminez d'abord toutes les rondes.",
 "First and last name": "Prénom et nom",
 "First attempt": "Première tentative",
+"First principles": "Premiers principes",
 "Five minutes": "Cinq minutes",
 "Five questions each. 5 out of 5 opens the final exam straight away.": "Cinq questions chacun. 5 sur 5 ouvre l'examen final tout de suite.",
 "Fix": "À corriger",

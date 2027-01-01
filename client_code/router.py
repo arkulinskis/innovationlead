@@ -44,6 +44,7 @@ PAGES = {
     "pitch": (None, "Record my pitch"),
     "interview": (None, "Ready for the interview?"),
     "graveyard": (None, "The pilot graveyard"),
+    "principles": (None, "First principles"),
     "audio": (None, "Listen to the course"),
     "profile": ("user", "Your profile"),
     "connect": ("user", "Connect a game"),
@@ -105,6 +106,9 @@ def _form(name):
     if name == "plan":
         from .Pages.Plan import Plan
         return Plan
+    if name == "principles":
+        from .Pages.Principles import Principles
+        return Principles
     if name == "audio":
         from .Pages.Audio import Audio
         return Audio
